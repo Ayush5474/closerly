@@ -14,7 +14,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { appNav } from "@/config/navigation";
+import { navForRole } from "@/config/navigation";
+import { UserMenu } from "@/features/auth/user-menu";
+import { OrgSwitcher } from "@/features/workspace/org-switcher";
+import { useWorkspace } from "@/features/workspace/workspace-provider";
 import { cn } from "@/lib/utils";
 
 const itemClass =
@@ -24,8 +27,10 @@ const itemClass =
 export function BottomNav() {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
-  const primary = appNav.filter((i) => i.mobile);
-  const more = appNav.filter((i) => !i.mobile);
+  const { role } = useWorkspace();
+  const items = navForRole(role);
+  const primary = items.filter((i) => i.mobile);
+  const more = items.filter((i) => !i.mobile);
   const moreActive = more.some((i) => isActivePath(pathname, i.href));
 
   return (
@@ -75,6 +80,10 @@ export function BottomNav() {
                 </Link>
               );
             })}
+          </div>
+          <div className="space-y-3 border-t px-4 pt-3">
+            <OrgSwitcher />
+            <UserMenu />
           </div>
         </SheetContent>
       </Sheet>

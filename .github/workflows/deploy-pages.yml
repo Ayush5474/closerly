@@ -99,3 +99,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  smoke-test:
+    name: Check demo login works online
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+    steps:
+      - name: Log in as the demo admin and list the team
+        run: |
+          token=$(curl -sf -X POST "$URL/auth/v1/token?grant_type=password" \
+            -H "apikey: $KEY" -H "Content-Type: application/json" \
+            -d '{"email":"admin@closerly.test","password":"Closerly@123"}' | jq -r .access_token)
+          test -n "$token" && test "$token" != "null" || { echo "::error::Demo admin could not log in"; exit 1; }
+          count=$(curl -sf -X POST "$URL/rest/v1/rpc/list_members" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
+            -d '{"p_org":"00000000-0000-4000-b000-000000000001"}' | jq length)
+          echo "Demo Traders has $count members"
+          test "$count" -ge 5

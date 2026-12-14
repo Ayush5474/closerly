@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { PublicPlaceholder } from "@/components/layout/public-placeholder";
+import { FullPageSpinner } from "@/components/layout/app-gate";
+import { OnboardingForm } from "@/features/workspace/onboarding-form";
 
 export const metadata: Metadata = { title: "Set up your workspace" };
 
-export default function OnboardingPage() {
+export default function Page() {
   return (
-    <PublicPlaceholder
-      title="Set up your workspace"
-      description="Company name, industry and team size. Creates the workspace and makes you its admin (Phase 1)."
-      phase={1}
-      links={[{ href: "/app/dashboard", label: "Go to the app" }]}
-    />
+    <Suspense fallback={<FullPageSpinner />}>
+      <OnboardingForm />
+    </Suspense>
   );
 }

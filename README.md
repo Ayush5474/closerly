@@ -11,6 +11,25 @@ Closerly is a multi-tenant, web-based Sales CRM for small and mid-size sales tea
 
 Every push to `main` or to a `phase-*` branch is built and published there automatically (takes about 2 minutes). You only need a browser.
 
+### Demo logins
+
+Password for all: `Closerly@123`
+
+| Email | Role |
+|---|---|
+| `admin@closerly.test` | Admin of **Demo Traders** (trial active) and of **Expired Co** (trial ended, read-only) |
+| `manager@closerly.test` | Manager in Demo Traders |
+| `esha@closerly.test`, `eric@closerly.test`, `ekta@closerly.test` | Executives reporting to the manager |
+
+These are fake accounts for testing. Anyone with the link can use them, so don't put real customer data in Demo Traders.
+
+### What each push does (Actions tab → "Deploy to GitHub Pages")
+
+1. **Database security tests**: 34 SQL tests on a throwaway database (Org A can never see Org B, roles, read-only after trial).
+2. **Apply database changes online**: new files in `supabase/migrations` + demo data go to the Closerly Supabase project only.
+3. **Build site** and **Publish to GitHub Pages**.
+4. **Check demo login works online**.
+
 **Publish by hand from the Actions tab:** open the repo, click **Actions**, click **Deploy to GitHub Pages** on the left, click **Run workflow**, pick the branch, and click the green **Run workflow** button. When the run shows a green tick, the site is updated.
 
 **One-time setup** (for reference):

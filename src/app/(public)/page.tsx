@@ -21,12 +21,6 @@ export default function HomePage() {
           <Link href="/login">Log in</Link>
         </Button>
       </div>
-      <Link
-        href="/app/my-day"
-        className="text-sm text-muted-foreground underline underline-offset-4"
-      >
-        Preview the app screens (Phase 0)
-      </Link>
       <SupabaseStatus />
     </div>
   );

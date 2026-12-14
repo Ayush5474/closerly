@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { PublicPlaceholder } from "@/components/layout/public-placeholder";
+import { FullPageSpinner } from "@/components/layout/app-gate";
+import { LoginForm } from "@/features/auth/login-form";
 
 export const metadata: Metadata = { title: "Log in" };
 
-export default function LoginPage() {
+export default function Page() {
   return (
-    <PublicPlaceholder
-      title="Log in"
-      description="Email and password login, logout and forgot password arrive in Phase 1."
-      phase={1}
-      links={[
-        { href: "/signup", label: "Create a workspace" },
-        { href: "/app/my-day", label: "Preview the app" },
-      ]}
-    />
+    <Suspense fallback={<FullPageSpinner />}>
+      <LoginForm />
+    </Suspense>
   );
 }

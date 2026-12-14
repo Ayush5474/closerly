@@ -8,10 +8,8 @@ import { Button } from "@/components/ui/button";
 export function TopBar() {
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background/95 px-4 backdrop-blur md:h-16 md:px-6">
-      <BrandLogo href="/app/my-day" className="md:hidden" />
-      <div className="hidden text-sm text-muted-foreground md:block">
-        Trial banner and workspace name arrive in Phase 1.
-      </div>
+      <BrandLogo href="/app" className="md:hidden" />
+      <div className="hidden md:block" />
       <Button asChild variant="ghost" size="icon" aria-label="Notifications">
         <Link href="/app/notifications">
           <Bell className="size-5" />

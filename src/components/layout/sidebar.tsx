@@ -5,19 +5,26 @@ import { usePathname } from "next/navigation";
 
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { isActivePath } from "@/components/layout/nav-utils";
-import { appNav } from "@/config/navigation";
+import { navForRole } from "@/config/navigation";
+import { UserMenu } from "@/features/auth/user-menu";
+import { OrgSwitcher } from "@/features/workspace/org-switcher";
+import { useWorkspace } from "@/features/workspace/workspace-provider";
 import { cn } from "@/lib/utils";
 
 /** Desktop navigation (hidden below the md breakpoint). */
 export function Sidebar() {
   const pathname = usePathname();
+  const { role } = useWorkspace();
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r bg-card md:flex">
       <div className="flex h-16 items-center px-5">
-        <BrandLogo href="/app/my-day" />
+        <BrandLogo href="/app" />
+      </div>
+      <div className="px-3 pb-2">
+        <OrgSwitcher />
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-2" aria-label="Main">
-        {appNav.map((item) => {
+        {navForRole(role).map((item) => {
           const active = isActivePath(pathname, item.href);
           return (
             <Link
@@ -35,8 +42,8 @@ export function Sidebar() {
           );
         })}
       </nav>
-      <div className="border-t p-4 text-xs text-muted-foreground">
-        Workspace switcher and profile arrive in Phase 1.
+      <div className="border-t p-3">
+        <UserMenu />
       </div>
     </aside>
   );
