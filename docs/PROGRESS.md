@@ -34,11 +34,11 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | 2026-12-14 | `npm run setup:env` writes `.env.local` from the running local Supabase | Avoids copy-paste mistakes with keys |
 | 2026-12-14 | Brand colours applied as CSS variables from `src/config/brand.ts` | Keeps all branding in one file |
 | 2026-12-14 | Phone nav: My Day, Leads, Pipeline, Activities + "More" sheet for the rest | Max 5 tabs fit on a phone |
+| 2026-12-14 | Repo stays **public** (Ayush's choice; first task had asked for private) | Ayush's decision. Still never commit secrets |
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues
 - None yet.
 
 ## Open questions
-- The GitHub repo is currently **public**; the brief asks for private. Ayush to switch it to private in GitHub settings.
 - Hosted Supabase project and GitHub Pages URL: to be decided in Phase 7.
