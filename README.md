@@ -5,11 +5,21 @@ Closerly is a multi-tenant, web-based Sales CRM for small and mid-size sales tea
 - Product brief: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
 - Progress and decisions: [docs/PROGRESS.md](docs/PROGRESS.md)
 
+## Test it online
+
+**Live site: <https://ayush5474.github.io/closerly/>**
+
+Every push to `main` or to a `phase-*` branch is built and published there automatically (takes about 2 minutes). You only need a browser.
+
+To see a build's progress: open the repo on GitHub, click the **Actions** tab, then the latest **Deploy to GitHub Pages** run.
+
+**One-time setup** (already done once, kept here for reference): repo **Settings** → **Pages** → under **Build and deployment**, set **Source** to **Deploy from a branch**, pick branch **gh-pages** and folder **/ (root)**, then click **Save**.
+
 ---
 
-## Local setup on Windows
+## Optional: run it on your own computer (Windows)
 
-You do steps 1 to 4 **once**. After that, "Daily use" below is all you need.
+You don't need this to test. It's for running the app locally. You do steps 1 to 4 **once**. After that, "Daily use" below is all you need.
 
 All commands go in **PowerShell**. To open it: press the **Windows key**, type `PowerShell`, press **Enter**.
 

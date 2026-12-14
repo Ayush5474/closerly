@@ -23,13 +23,13 @@ export function SupabaseStatus() {
   let text = "Supabase: checking…";
   let tone = "bg-muted-foreground";
   if (!isSupabaseConfigured) {
-    text = "Supabase: not set up (add .env.local)";
+    text = "Supabase: not connected yet (set up in Phase 1)";
     tone = "bg-amber-500";
   } else if (!isLoading && data) {
     text = "Supabase: connected";
     tone = "bg-emerald-500";
   } else if (!isLoading) {
-    text = "Supabase: not reachable (is `npm run db:start` running?)";
+    text = "Supabase: not reachable";
     tone = "bg-red-500";
   }
 

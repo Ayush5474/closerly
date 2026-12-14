@@ -20,8 +20,8 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 ## How each phase works
 1. Claude shares a short plan → Ayush replies "go".
 2. Claude builds on branch `phase-N-short-name`, checks install / typecheck / lint / build / SQL tests.
-3. Claude opens a Pull Request with Windows run steps and a UAT checklist.
-4. Ayush tests locally → replies "approved" or reports bugs.
+3. Claude opens a Pull Request; the branch is auto-published to GitHub Pages. Claude shares the live link and a UAT checklist.
+4. Ayush tests in the browser → replies "approved" or reports bugs.
 5. Claude merges to `main`, updates this file, then suggests the next phase.
 
 ## Decisions log
@@ -35,10 +35,11 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | 2026-12-14 | Brand colours applied as CSS variables from `src/config/brand.ts` | Keeps all branding in one file |
 | 2026-12-14 | Phone nav: My Day, Leads, Pipeline, Activities + "More" sheet for the rest | Max 5 tabs fit on a phone |
 | 2026-12-14 | Repo stays **public** (Ayush's choice; first task had asked for private) | Ayush's decision. Still never commit secrets |
+| 2026-12-14 | Test on GitHub Pages instead of locally; deploy workflow moved forward from Phase 7. Later phases use a free hosted Supabase project | Ayush's request: keep it simple, no local setup |
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues
 - None yet.
 
 ## Open questions
-- Hosted Supabase project and GitHub Pages URL: to be decided in Phase 7.
+- Hosted Supabase project: Ayush creates a free one at the start of Phase 1 (Claude will give exact clicks).
