@@ -9,10 +9,12 @@ Core promise: "Every lead followed up, every visit recorded, every rep's day pla
 "Closerly" is a working name; keep all branding in one file so it can be renamed.
 
 ## Current stage
-LOCAL TESTING FIRST. No payment gateway, no Vercel.
-- Database/auth: Supabase, run locally on my laptop via the Supabase CLI (Docker Desktop).
-- Code hosted on GitHub. The frontend will later be deployed to GitHub Pages (static hosting),
-  so the app MUST work as a static export.
+TEST ON GITHUB PAGES. No payment gateway, no Vercel. (Changed 2026-12-14 at Ayush's request:
+Ayush tests each phase in the browser on GitHub Pages instead of running it locally.)
+- Database/auth: Supabase, a free hosted Supabase project (the Supabase CLI stays available for
+  developers who want to run it locally).
+- Code hosted on GitHub (public repo). Every push to main or a phase-* branch is deployed to
+  GitHub Pages (static hosting), so the app MUST work as a static export.
 - Billing: plan + trial fields and a placeholder Billing page only.
 
 ## Tech stack (don't change without asking me)
