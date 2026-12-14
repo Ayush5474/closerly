@@ -6,7 +6,7 @@ Last updated: 2026-12-14
 
 | Phase | Name | Status | Branch / PR | Notes |
 |---|---|---|---|---|
-| 0 | Setup (Next.js static export, Tailwind, shadcn/ui, Supabase CLI, app shell) | Not started | — | |
+| 0 | Setup (Next.js static export, Tailwind, shadcn/ui, Supabase CLI, app shell) | In review (PR open) | `phase-0-setup` | Awaiting Ayush's local test |
 | 1 | Auth, workspaces, roles, invites, trial | Not started | — | |
 | 2 | Masters, prospects, leads | Not started | — | |
 | 3 | Deals & pipeline | Not started | — | |
@@ -29,6 +29,11 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-14 | Product brief frozen in `docs/PROJECT_BRIEF.md`; changes only with Ayush's approval | Single source of truth |
+| 2026-12-14 | Next.js 16.5 with `trailingSlash: true` and unoptimised images | GitHub Pages serves `/page/index.html`; image optimiser needs a server |
+| 2026-12-14 | Supabase CLI 3.6 installed as an npm dev dependency (`npx supabase`), config in `supabase/config.jsonc` | No separate CLI install on Windows |
+| 2026-12-14 | `npm run setup:env` writes `.env.local` from the running local Supabase | Avoids copy-paste mistakes with keys |
+| 2026-12-14 | Brand colours applied as CSS variables from `src/config/brand.ts` | Keeps all branding in one file |
+| 2026-12-14 | Phone nav: My Day, Leads, Pipeline, Activities + "More" sheet for the rest | Max 5 tabs fit on a phone |
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues
@@ -36,5 +41,4 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 
 ## Open questions
 - The GitHub repo is currently **public**; the brief asks for private. Ayush to switch it to private in GitHub settings.
-- Package manager: plan is npm (matches `npm run build` in the process). Confirm if you prefer pnpm.
 - Hosted Supabase project and GitHub Pages URL: to be decided in Phase 7.
