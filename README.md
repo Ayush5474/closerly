@@ -11,9 +11,11 @@ Closerly is a multi-tenant, web-based Sales CRM for small and mid-size sales tea
 
 Every push to `main` or to a `phase-*` branch is built and published there automatically (takes about 2 minutes). You only need a browser.
 
-To see a build's progress: open the repo on GitHub, click the **Actions** tab, then the latest **Deploy to GitHub Pages** run.
+**Publish by hand from the Actions tab:** open the repo, click **Actions**, click **Deploy to GitHub Pages** on the left, click **Run workflow**, pick the branch, and click the green **Run workflow** button. When the run shows a green tick, the site is updated.
 
-**One-time setup** (already done once, kept here for reference): repo **Settings** → **Pages** → under **Build and deployment**, set **Source** to **Deploy from a branch**, pick branch **gh-pages** and folder **/ (root)**, then click **Save**.
+**One-time setup** (for reference):
+1. Repo **Settings** → **Pages** → **Source**: **GitHub Actions**.
+2. Repo **Settings** → **Environments** → **github-pages** → under **Deployment branches and tags**, click **Add deployment branch or tag rule**, type `phase-*`, and click **Add rule**. This lets phase branches publish for testing before they are merged.
 
 ---
 
