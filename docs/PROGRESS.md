@@ -1,12 +1,12 @@
 # Closerly — Progress Tracker
 
-Last updated: 2026-12-14
+Last updated: 2026-12-14 (Phase 0 merged)
 
 ## Phase tracker
 
 | Phase | Name | Status | Branch / PR | Notes |
 |---|---|---|---|---|
-| 0 | Setup (Next.js static export, Tailwind, shadcn/ui, Supabase CLI, app shell) | In review (PR open) | `phase-0-setup` | Awaiting Ayush's local test |
+| 0 | Setup (Next.js static export, Tailwind, shadcn/ui, Supabase CLI, app shell) | Approved & merged | [PR #1](https://github.com/Ayush5474/closerly/pull/1) | Approved by Ayush on 2026-12-14 after testing on GitHub Pages |
 | 1 | Auth, workspaces, roles, invites, trial | Not started | — | |
 | 2 | Masters, prospects, leads | Not started | — | |
 | 3 | Deals & pipeline | Not started | — | |
@@ -39,7 +39,7 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues
-- None yet.
+- None open. Home page shows "Supabase: not connected yet" until the hosted Supabase project is added in Phase 1 (expected).
 
 ## Open questions
 - Hosted Supabase project: Ayush creates a free one at the start of Phase 1 (Claude will give exact clicks).
