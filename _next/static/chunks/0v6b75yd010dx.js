@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,30335,a=>{"use strict";var b=a.i(43476),c=a.i(18566),d=a.i(71645);a.s(["default",0,function(){let a=(0,c.useRouter)();return(0,d.useEffect)(()=>{a.replace("/app/my-day")},[a]),(0,b.jsx)("p",{className:"text-sm text-muted-foreground",children:"Opening My Day…"})}])}]);

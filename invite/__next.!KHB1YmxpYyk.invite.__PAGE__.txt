@@ -1,0 +1,39 @@
+1:"$Sreact.fragment"
+2:"/closerly/_next/static/chunks/12zzghlqdi8c5.js"
+3:"/closerly/_next/static/chunks/1uzqpa6tmm456.js"
+4:I[40264,["$2","$3"],"QueryProvider"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+7:"/closerly/_next/static/chunks/00e-7txhusgk-.js"
+8:I[22016,["$2","$3","$7"],""]
+17:"ViewportBoundary"
+18:I[97367,["$2","$3"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2","$3"],"$19"]
+1b:"$Sreact.suspense"
+1c:I[27201,["$2","$3"],"IconMark"]
+:HL["/closerly/_next/static/chunks/32cl5g5d0kdq3.css","style"]
+:HL["/closerly/logo.svg","image"]
+a:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"space-y-6","children":[["$","div",null,{"className":"flex justify-center","children":["$","$L8",null,{"href":"/","className":"flex items-center gap-2 font-semibold","children":[["$","img",null,{"src":"/closerly/logo.svg","alt":"","width":28,"height":28,"className":"size-7"}],["$","span",null,{"className":"text-lg tracking-tight","children":"Closerly"}]]}]}],["$","div",null,{"data-slot":"card","className":"flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm","children":[["$","div",null,{"data-slot":"card-header","className":"@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6","children":[["$","div",null,{"className":"flex items-center justify-between gap-2","children":[["$","div",null,{"data-slot":"card-title","className":"font-semibold text-xl","children":"You're invited"}],"$L11"]}],"$L12"]}],"$L13"]}]]}],["$L14"],"$L15"]}],"p":"$@16","v":null,"s":"$a"}}]]
+d:[["children",{"s":"invite","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@e","v":"$f","s":"$a"},"c":"$Q10"}]]
+b:[["children",{"s":"(public)","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","div",null,{"className":"flex min-h-dvh items-center justify-center bg-muted/40 px-4 py-10","children":["$","div",null,{"className":"w-full max-w-md","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","div",null,{"className":"flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center","children":[["$","h1",null,{"className":"text-2xl font-semibold","children":"Page not found"}],["$","p",null,{"className":"text-muted-foreground","children":"This page does not exist."}],["$","$L8",null,{"href":"/","children":"Go home","data-slot":"button","data-variant":"default","data-size":"default","className":"inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-primary text-primary-foreground hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3","ref":null}]]}],[]]}]}]}]]}],"p":"$@c","v":null,"s":"$a"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/closerly/_next/static/chunks/32cl5g5d0kdq3.css","precedence":"next"}],["$","script","script-0",{"src":"/closerly/_next/static/chunks/12zzghlqdi8c5.js","async":true}],["$","script","script-1",{"src":"/closerly/_next/static/chunks/1uzqpa6tmm456.js","async":true}]],["$","html",null,{"lang":"en","style":{"--primary":"#4f46e5","--primary-foreground":"#ffffff","--ring":"#4f46e5","--accent":"#eef2ff","--accent-foreground":"#3730a3"},"className":"T19VSG_variable _8Li5zG_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full","children":["$","$L4",null,{"children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","div",null,{"className":"flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center","children":[["$","h1",null,{"className":"text-2xl font-semibold","children":"Page not found"}],["$","p",null,{"className":"text-muted-foreground","children":"This page does not exist."}],["$","$L8",null,{"href":"/","children":"Go home","data-slot":"button","data-variant":"default","data-size":"default","className":"inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-primary text-primary-foreground hover:bg-primary/90 h-9 px-4 py-2 has-[>svg]:px-3","ref":null}]]}],[]]}]}]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#4f46e5"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Join workspace · Closerly"}],["$","meta","1",{"name":"description","content":"Sales CRM for small and mid-size teams with field sales executives."}],["$","link","2",{"rel":"icon","href":"/closerly/logo.svg"}],["$","$L1c","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1d","v":null,"s":"$a"}},"u":"$@1e","b":"Q-d_HBww1f3Wevc3gA644"}
+1f:I[91996,["$2","$3","$7"],"QueryParam"]
+20:I[97367,["$2","$3"],"OutletBoundary"]
+11:["$","span",null,{"data-slot":"badge","data-variant":"secondary","className":"inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3 bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90","children":["Phase ",1]}]
+12:["$","div",null,{"data-slot":"card-description","className":"text-sm text-muted-foreground","children":"Sign up or log in to join the workspace. The app then calls accept_invitation(token). Built in Phase 1."}]
+13:["$","div",null,{"data-slot":"card-content","className":"px-6 space-y-4 text-sm","children":[["$","p",null,{"children":["Invite token from the link:"," ",["$","$1b",null,{"fallback":["$","span",null,{"children":"…"}],"children":["$","$L1f",null,{"name":"token"}]}]]}],["$","div",null,{"className":"flex flex-wrap gap-x-4 gap-y-2","children":[["$","$L8","/signup",{"href":"/signup","className":"text-primary underline underline-offset-4","children":"Sign up"}],["$","$L8","/login",{"href":"/login","className":"text-primary underline underline-offset-4","children":"Log in"}]]}]]}]
+14:["$","script","script-0",{"src":"/closerly/_next/static/chunks/00e-7txhusgk-.js","async":true}]
+15:["$","$L20",null,{"children":["$","$1b",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]
+a:300
+21:null
+1e:true
+a:C
+e:"$undefined"
+c:"$undefined"
+9:"$undefined"
+1d:"$undefined"
+16:"$undefined"

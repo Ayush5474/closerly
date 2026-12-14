@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,91996,a=>{"use strict";var b=a.i(43476),c=a.i(18566);a.s(["QueryParam",0,function({name:a,fallback:d="(none)"}){let e=(0,c.useSearchParams)().get(a);return(0,b.jsx)("code",{className:"rounded bg-muted px-1.5 py-0.5 font-mono text-xs",children:e||d})}])}]);
