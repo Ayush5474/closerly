@@ -47,6 +47,7 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | 2026-12-15 | Masters are switched off, never deleted | Old leads keep their values |
 | 2026-12-15 | Managers also see unassigned leads, so they can assign them | Brief doesn't cover unassigned leads |
 | 2026-12-15 | Executives always own leads they create; only admins/managers import and assign | Matches the role rules in the brief |
+| 2026-12-15 | Each deploy puts the 5 demo accounts back to their seed roles (other members untouched) | The online demo admin had been changed to executive during Phase 1 testing, which hid all demo leads |
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues
