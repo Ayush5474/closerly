@@ -126,6 +126,6 @@ jobs:
           echo "Demo Traders has $count members"
           test "$count" -ge 5
           leads=$(curl -sf "$URL/rest/v1/leads?select=id&org_id=eq.00000000-0000-4000-b000-000000000001" \
-            -H "apikey: $KEY" -H "Authorization: Bearer $token" -H "Prefer: count=exact" -I | grep -i content-range | sed 's#.*/##' | tr -d '\r')
+            -H "apikey: $KEY" -H "Authorization: Bearer $token" | jq length)
           echo "Demo Traders has $leads leads"
           test "$leads" -ge 40
