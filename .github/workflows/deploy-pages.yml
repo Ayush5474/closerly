@@ -65,6 +65,12 @@ jobs:
           npx supabase db query --remote="$SUPABASE_PROJECT_REF" --file supabase/seed.sql --yes --output-format json
           npx supabase db query --remote="$SUPABASE_PROJECT_REF" --read-only --output-format json \
             "select (select count(*) from public.leads) as leads, (select count(*) from public.products) as products"
+          npx supabase db query --remote="$SUPABASE_PROJECT_REF" --read-only --output-format json \
+            "select l.org_id, count(*) as leads, count(l.owner_id) as owned, has_table_privilege('authenticated','public.leads','select') as can_select, (select relrowsecurity from pg_class where oid='public.leads'::regclass) as rls from public.leads l group by l.org_id"
+          npx supabase db query --remote="$SUPABASE_PROJECT_REF" --read-only --output-format json \
+            "select u.email, m.org_id, m.role, m.status from auth.users u join public.memberships m on m.user_id = u.id where u.email = 'admin@closerly.test'"
+          npx supabase db query --remote="$SUPABASE_PROJECT_REF" --read-only --output-format json \
+            "select policyname, cmd, roles, qual from pg_policies where tablename = 'leads'"
 
   build:
     name: Build site
