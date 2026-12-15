@@ -1,13 +1,13 @@
 # Closerly — Progress Tracker
 
-Last updated: 2026-12-14 (Phase 1 in review)
+Last updated: 2026-12-15 (Phase 1 merged)
 
 ## Phase tracker
 
 | Phase | Name | Status | Branch / PR | Notes |
 |---|---|---|---|---|
 | 0 | Setup (Next.js static export, Tailwind, shadcn/ui, Supabase CLI, app shell) | Approved & merged | [PR #1](https://github.com/Ayush5474/closerly/pull/1) | Approved by Ayush on 2026-12-14 after testing on GitHub Pages |
-| 1 | Auth, workspaces, roles, invites, trial | In review (PR open) | `phase-1-auth-workspaces` | Live on GitHub Pages for testing |
+| 1 | Auth, workspaces, roles, invites, trial | Approved & merged | [PR #2](https://github.com/Ayush5474/closerly/pull/2) | Approved by Ayush on 2026-12-15 after testing on GitHub Pages |
 | 2 | Masters, prospects, leads | Not started | — | |
 | 3 | Deals & pipeline | Not started | — | |
 | 4 | Activities, My Day, notifications | Not started | — | |
