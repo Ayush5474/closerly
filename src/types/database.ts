@@ -23,6 +23,78 @@ export type Database = {
   };
   public: {
     Tables: {
+      activity_outcomes: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          name: string;
+          org_id: string;
+          position: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          org_id: string;
+          position?: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          org_id?: string;
+          position?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "activity_outcomes_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      industries: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          name: string;
+          org_id: string;
+          position: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          org_id: string;
+          position?: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          org_id?: string;
+          position?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "industries_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       invitations: {
         Row: {
           accepted_at: string | null;
@@ -88,6 +160,250 @@ export type Database = {
           },
           {
             foreignKeyName: "invitations_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      lead_events: {
+        Row: {
+          actor_id: string | null;
+          created_at: string;
+          data: NonNullable<Json>;
+          event_type: string;
+          id: string;
+          lead_id: string;
+          org_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actor_id?: string | null;
+          created_at?: string;
+          data?: NonNullable<Json>;
+          event_type: string;
+          id?: string;
+          lead_id: string;
+          org_id: string;
+        };
+        Update: {
+          actor_id?: string | null;
+          created_at?: string;
+          data?: NonNullable<Json>;
+          event_type?: string;
+          id?: string;
+          lead_id?: string;
+          org_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "lead_events_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "lead_events_lead_id_fkey";
+            columns: ["lead_id"];
+            isOneToOne: false;
+            referencedRelation: "leads";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "lead_events_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      lead_sources: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          name: string;
+          org_id: string;
+          position: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          org_id: string;
+          position?: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          org_id?: string;
+          position?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "lead_sources_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      leads: {
+        Row: {
+          city: string | null;
+          company: string | null;
+          created_at: string;
+          created_by: string | null;
+          email: string | null;
+          email_key: string | null;
+          estimated_value: number | null;
+          id: string;
+          industry_id: string | null;
+          lost_reason_id: string | null;
+          name: string;
+          notes: string | null;
+          org_id: string;
+          owner_id: string | null;
+          phone: string | null;
+          phone_key: string | null;
+          product_ids: string[];
+          source_id: string | null;
+          state: string | null;
+          status: string;
+          tags: string[];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          city?: string | null;
+          company?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          email?: string | null;
+          email_key?: never;
+          estimated_value?: number | null;
+          id?: string;
+          industry_id?: string | null;
+          lost_reason_id?: string | null;
+          name: string;
+          notes?: string | null;
+          org_id: string;
+          owner_id?: string | null;
+          phone?: string | null;
+          phone_key?: never;
+          product_ids?: string[];
+          source_id?: string | null;
+          state?: string | null;
+          status?: string;
+          tags?: string[];
+          updated_at?: string;
+        };
+        Update: {
+          city?: string | null;
+          company?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          email?: string | null;
+          email_key?: never;
+          estimated_value?: number | null;
+          id?: string;
+          industry_id?: string | null;
+          lost_reason_id?: string | null;
+          name?: string;
+          notes?: string | null;
+          org_id?: string;
+          owner_id?: string | null;
+          phone?: string | null;
+          phone_key?: never;
+          product_ids?: string[];
+          source_id?: string | null;
+          state?: string | null;
+          status?: string;
+          tags?: string[];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "leads_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "leads_industry_id_fkey";
+            columns: ["industry_id"];
+            isOneToOne: false;
+            referencedRelation: "industries";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "leads_lost_reason_id_fkey";
+            columns: ["lost_reason_id"];
+            isOneToOne: false;
+            referencedRelation: "lost_reasons";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "leads_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "leads_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "leads_source_id_fkey";
+            columns: ["source_id"];
+            isOneToOne: false;
+            referencedRelation: "lead_sources";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      lost_reasons: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          name: string;
+          org_id: string;
+          position: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          org_id: string;
+          position?: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          org_id?: string;
+          position?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "lost_reasons_org_id_fkey";
             columns: ["org_id"];
             isOneToOne: false;
             referencedRelation: "organizations";
@@ -197,6 +513,87 @@ export type Database = {
         };
         Relationships: [];
       };
+      pipeline_stages: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          is_lost: boolean;
+          is_won: boolean;
+          name: string;
+          org_id: string;
+          position: number;
+          probability: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          is_lost?: boolean;
+          is_won?: boolean;
+          name: string;
+          org_id: string;
+          position?: number;
+          probability?: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          is_lost?: boolean;
+          is_won?: boolean;
+          name?: string;
+          org_id?: string;
+          position?: number;
+          probability?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "pipeline_stages_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      products: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          name: string;
+          org_id: string;
+          position: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          org_id: string;
+          position?: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          org_id?: string;
+          position?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "products_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           avatar_url: string | null;
@@ -225,12 +622,46 @@ export type Database = {
         };
         Relationships: [];
       };
+      round_robin_state: {
+        Row: {
+          last_user_id: string | null;
+          org_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          last_user_id?: string | null;
+          org_id: string;
+        };
+        Update: {
+          last_user_id?: string | null;
+          org_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "round_robin_state_last_user_id_fkey";
+            columns: ["last_user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "round_robin_state_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: true;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
+      assign_leads: { Args: { p_lead_ids: string[]; p_owner?: string }; Returns: number };
+      can_assign_to: { Args: { p_org: string; p_owner: string }; Returns: boolean };
+      can_see_owner: { Args: { p_org: string; p_owner: string }; Returns: boolean };
       can_write: { Args: { p_org: string }; Returns: boolean };
       create_invitation: {
         Args: { p_email?: string; p_manager_id?: string; p_org: string; p_role: string };
@@ -240,6 +671,7 @@ export type Database = {
           token: string;
         }[];
       };
+      create_lead: { Args: { p_lead: Json; p_org: string }; Returns: string };
       create_organization: {
         Args: {
           p_currency?: string;
@@ -261,7 +693,19 @@ export type Database = {
           status: string;
         }[];
       };
+      import_leads: {
+        Args: { p_org: string; p_owner?: string; p_rows: Json; p_status?: string };
+        Returns: Json;
+      };
       is_org_member: { Args: { p_org: string }; Returns: boolean };
+      lead_duplicate: {
+        Args: { p_email: string; p_exclude?: string; p_org: string; p_phone: string };
+        Returns: {
+          id: string;
+          matched: string;
+          name: string;
+        }[];
+      };
       list_members: {
         Args: { p_org: string };
         Returns: {
@@ -280,8 +724,15 @@ export type Database = {
         }[];
       };
       my_role: { Args: { p_org: string }; Returns: string };
+      next_round_robin_owner: { Args: { p_org: string }; Returns: string };
       org_is_writable: { Args: { p_org: string }; Returns: boolean };
+      resolve_new_owner: { Args: { p_org: string; p_owner: string }; Returns: string };
       revoke_invitation: { Args: { p_invitation_id: string }; Returns: undefined };
+      seed_default_masters: { Args: { p_org: string }; Returns: undefined };
+      set_lead_status: {
+        Args: { p_lead_id: string; p_note?: string; p_reason_id?: string; p_status: string };
+        Returns: undefined;
+      };
       shares_org_with: { Args: { p_user: string }; Returns: boolean };
       update_member: {
         Args: {

@@ -68,3 +68,74 @@ values
   ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-a000-000000000005', 'executive', '00000000-0000-4000-a000-000000000002', true,  500000),
   ('00000000-0000-4000-b000-000000000002', '00000000-0000-4000-a000-000000000001', 'admin',     null, false, 0)
 on conflict (org_id, user_id) do nothing;
+
+-- ---------------------------------------------------------------------------
+-- Phase 2: products and 40 demo leads in Demo Traders
+-- (masters like sources and stages are created automatically with each workspace)
+-- ---------------------------------------------------------------------------
+insert into public.products (org_id, name, position)
+values
+  ('00000000-0000-4000-b000-000000000001', 'Steel pipes', 1),
+  ('00000000-0000-4000-b000-000000000001', 'Water pumps', 2),
+  ('00000000-0000-4000-b000-000000000001', 'Electrical panels', 3),
+  ('00000000-0000-4000-b000-000000000001', 'Annual maintenance', 4)
+on conflict (org_id, lower(name)) do nothing;
+
+do $$
+declare
+  v_org constant uuid := '00000000-0000-4000-b000-000000000001';
+  v_first text[] := array['Rahul', 'Priya', 'Amit', 'Sneha', 'Vikram', 'Anjali', 'Suresh', 'Kavita', 'Rohan', 'Neha'];
+  v_last  text[] := array['Sharma', 'Patel', 'Iyer', 'Reddy', 'Gupta', 'Nair', 'Joshi', 'Mehta'];
+  v_co    text[] := array['Traders', 'Industries', 'Enterprises', 'Agencies', 'Engineering', 'Steels', 'Pharma', 'Foods'];
+  v_city  text[] := array['Pune', 'Mumbai', 'Nashik', 'Ahmedabad', 'Bengaluru', 'Hyderabad', 'Chennai', 'Indore'];
+  v_state text[] := array['Maharashtra', 'Maharashtra', 'Maharashtra', 'Gujarat', 'Karnataka', 'Telangana', 'Tamil Nadu', 'Madhya Pradesh'];
+  v_owner uuid[] := array['00000000-0000-4000-a000-000000000003', '00000000-0000-4000-a000-000000000004',
+                          '00000000-0000-4000-a000-000000000005']::uuid[];
+  v_status text[] := array['prospect', 'prospect', 'new', 'new', 'contacted', 'qualified', 'new', 'not_interested'];
+  v_sources uuid[];
+  v_industries uuid[];
+  v_products uuid[];
+  v_reason uuid;
+  i int;
+  v_st text;
+begin
+  if exists (select 1 from public.leads where org_id = v_org) then
+    return;  -- already seeded
+  end if;
+  select array_agg(id order by position) into v_sources from public.lead_sources where org_id = v_org;
+  select array_agg(id order by position) into v_industries from public.industries where org_id = v_org;
+  select array_agg(id order by position) into v_products from public.products where org_id = v_org;
+  select id into v_reason from public.lost_reasons where org_id = v_org order by position limit 1;
+
+  for i in 1..40 loop
+    v_st := v_status[1 + (i % 8)];
+    insert into public.leads (id, org_id, owner_id, status, name, company, phone, email, city, state,
+                              source_id, industry_id, product_ids, tags, estimated_value, notes,
+                              lost_reason_id, created_by, created_at)
+    values (
+      md5('closerly-demo-lead-' || i)::uuid,
+      v_org,
+      v_owner[1 + (i % 3)],
+      v_st,
+      v_first[1 + (i % 10)] || ' ' || v_last[1 + ((i * 3) % 8)],
+      v_last[1 + ((i * 3) % 8)] || ' ' || v_co[1 + (i % 8)],
+      '+91 98' || lpad((10000000 + i * 7919)::text, 8, '0'),
+      'contact' || i || '@example.com',
+      v_city[1 + (i % 8)],
+      v_state[1 + (i % 8)],
+      v_sources[1 + (i % array_length(v_sources, 1))],
+      v_industries[1 + (i % 4)],
+      array[v_products[1 + (i % 4)]],
+      case when i % 5 = 0 then array['hot'] when i % 7 = 0 then array['repeat customer'] else '{}' end,
+      (25 + (i * 37) % 475) * 1000,
+      case when i % 4 = 0 then 'Asked for a quotation by next week.' end,
+      case when v_st = 'not_interested' then v_reason end,
+      '00000000-0000-4000-a000-000000000002',
+      now() - make_interval(days => (i * 13) % 45, hours => i % 9)
+    );
+  end loop;
+
+  -- The timeline "created" rows should show the same date as the lead.
+  update public.lead_events e set created_at = l.created_at
+  from public.leads l where l.id = e.lead_id and l.org_id = v_org;
+end $$;
