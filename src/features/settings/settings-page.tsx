@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { MastersManager } from "@/features/masters/masters-manager";
 import { WorkspaceSettingsForm } from "@/features/settings/workspace-settings-form";
 import { useCurrentOrg } from "@/features/workspace/workspace-provider";
 import { formatDate } from "@/lib/format";
@@ -53,18 +54,7 @@ export function SettingsPage() {
 
       {tab === "workspace" && <WorkspaceSettingsForm key={org.id} org={org} canWrite={canWrite} />}
 
-      {tab === "masters" && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Masters</CardTitle>
-            <CardDescription>
-              Lead sources, industries, products, pipeline stages, lost reasons and activity
-              outcomes.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="text-sm text-muted-foreground">Coming in Phase 2.</CardContent>
-        </Card>
-      )}
+      {tab === "masters" && <MastersManager key={org.id} orgId={org.id} canWrite={canWrite} />}
 
       {tab === "billing" && (
         <Card>
