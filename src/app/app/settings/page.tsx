@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { SettingsPage } from "@/features/settings/settings-page";
 
 export const metadata: Metadata = { title: "Settings" };
 
-export default function SettingsPage() {
+export default function Page() {
   return (
-    <PagePlaceholder
-      title="Settings"
-      description="Workspace settings, masters and billing."
-      phase={2}
-      comingSoon={[
-        "Workspace name, currency and timezone (Phase 1)",
-        "Masters: sources, industries, products, stages, lost reasons, outcomes (Phase 2)",
-        "Billing placeholder (Phase 7)",
-      ]}
-    />
+    <Suspense>
+      <SettingsPage />
+    </Suspense>
   );
 }

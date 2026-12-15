@@ -1,13 +1,13 @@
 # Closerly — Progress Tracker
 
-Last updated: 2026-12-14 (Phase 0 merged)
+Last updated: 2026-12-14 (Phase 1 in review)
 
 ## Phase tracker
 
 | Phase | Name | Status | Branch / PR | Notes |
 |---|---|---|---|---|
 | 0 | Setup (Next.js static export, Tailwind, shadcn/ui, Supabase CLI, app shell) | Approved & merged | [PR #1](https://github.com/Ayush5474/closerly/pull/1) | Approved by Ayush on 2026-12-14 after testing on GitHub Pages |
-| 1 | Auth, workspaces, roles, invites, trial | Not started | — | |
+| 1 | Auth, workspaces, roles, invites, trial | In review (PR open) | `phase-1-auth-workspaces` | Live on GitHub Pages for testing |
 | 2 | Masters, prospects, leads | Not started | — | |
 | 3 | Deals & pipeline | Not started | — | |
 | 4 | Activities, My Day, notifications | Not started | — | |
@@ -36,10 +36,16 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | 2026-12-14 | Phone nav: My Day, Leads, Pipeline, Activities + "More" sheet for the rest | Max 5 tabs fit on a phone |
 | 2026-12-14 | Repo stays **public** (Ayush's choice; first task had asked for private) | Ayush's decision. Still never commit secrets |
 | 2026-12-14 | Test on GitHub Pages instead of locally; deploy workflow moved forward from Phase 7. Later phases use a free hosted Supabase project | Ayush's request: keep it simple, no local setup |
+| 2026-12-14 | Hosted Supabase project `closerly` (ref qvqhitmmhlvoghknqlou); migrations + seed pushed by GitHub Actions to that ref only | Ayush tests online; other Supabase projects untouched |
+| 2026-12-14 | Team and invites changes go through RPC functions (no direct table writes) | Rules (admin only, no self-demotion, read-only after trial) live in Postgres |
+| 2026-12-14 | Member emails come from `list_members()` (joins auth.users) instead of a new profiles.email column | Keeps the brief's data model unchanged |
+| 2026-12-14 | An invite can optionally be locked to one email address | Prevents a forwarded link being used by someone else |
+| 2026-12-14 | Workspace expiry is computed from trial_ends_at (no scheduled job) | Read-only starts exactly when the trial ends |
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues
 - None open. Home page shows "Supabase: not connected yet" until the hosted Supabase project is added in Phase 1 (expected).
 
 ## Open questions
+- Supabase access token used by GitHub Actions expires around 2027-03-14 (90 days). Renew it before then.
 - Hosted Supabase project: Ayush creates a free one at the start of Phase 1 (Claude will give exact clicks).
