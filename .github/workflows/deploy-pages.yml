@@ -65,14 +65,6 @@ jobs:
           npx supabase db query --remote="$SUPABASE_PROJECT_REF" --file supabase/seed.sql --yes --output-format json
           npx supabase db query --remote="$SUPABASE_PROJECT_REF" --read-only --output-format json \
             "select (select count(*) from public.leads) as leads, (select count(*) from public.products) as products"
-          npx supabase db query --remote="$SUPABASE_PROJECT_REF" --read-only --output-format json \
-            "select l.org_id, count(*) as leads, count(l.owner_id) as owned, has_table_privilege('authenticated','public.leads','select') as can_select, (select relrowsecurity from pg_class where oid='public.leads'::regclass) as rls from public.leads l group by l.org_id"
-          npx supabase db query --remote="$SUPABASE_PROJECT_REF" --read-only --output-format json \
-            "select u.id, u.email, m.org_id, m.role, m.is_active from auth.users u join public.memberships m on m.user_id = u.id where u.email = 'admin@closerly.test'"
-          npx supabase db query --remote="$SUPABASE_PROJECT_REF" --read-only --output-format json \
-            "select policyname, cmd, roles, qual from pg_policies where tablename = 'leads'"
-          npx supabase db query --remote="$SUPABASE_PROJECT_REF" --read-only --output-format json \
-            "select set_config('request.jwt.claims', json_build_object('sub', (select id from auth.users where email = 'admin@closerly.test'), 'role', 'authenticated')::text, false); set role authenticated; select auth.uid() as uid, public.my_role('00000000-0000-4000-b000-000000000001') as role, (select count(*) from public.leads) as visible"
 
   build:
     name: Build site

@@ -1,5 +1,7 @@
 -- Demo data. Runs on `npx supabase db reset` (local) and `supabase db push --include-seed` (online).
--- Safe to run more than once: fixed ids + ON CONFLICT DO NOTHING.
+-- Safe to run more than once: fixed ids + ON CONFLICT.
+-- Each run also puts the 5 demo accounts back to their roles below, so test steps always match
+-- (role changes made while testing are undone on the next deploy; other members are not touched).
 --
 -- Demo logins (password for all: Closerly@123)
 --   admin@closerly.test     Asha Admin      admin of "Demo Traders" and of "Expired Co" (trial ended)
@@ -67,7 +69,9 @@ values
   ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-a000-000000000004', 'executive', '00000000-0000-4000-a000-000000000002', true,  500000),
   ('00000000-0000-4000-b000-000000000001', '00000000-0000-4000-a000-000000000005', 'executive', '00000000-0000-4000-a000-000000000002', true,  500000),
   ('00000000-0000-4000-b000-000000000002', '00000000-0000-4000-a000-000000000001', 'admin',     null, false, 0)
-on conflict (org_id, user_id) do nothing;
+on conflict (org_id, user_id) do update
+  set role = excluded.role, manager_id = excluded.manager_id,
+      in_round_robin = excluded.in_round_robin, is_active = true;
 
 -- ---------------------------------------------------------------------------
 -- Phase 2: products and 40 demo leads in Demo Traders
