@@ -25,7 +25,7 @@ Demo Traders has 40 demo leads spread across the 3 executives. These are fake ac
 
 ### What each push does (Actions tab → "Deploy to GitHub Pages")
 
-1. **Database security tests**: 76 SQL tests on a throwaway database (Org A can never see Org B, roles, lead visibility, duplicates, round-robin, import, read-only after trial).
+1. **Database security tests**: 107 SQL tests on a throwaway database (Org A can never see Org B, roles, lead and deal visibility, duplicates, round-robin, import, convert to deal, won/lost, read-only after trial).
 2. **Apply database changes online**: new files in `supabase/migrations` + demo data go to the Closerly Supabase project only.
 3. **Build site** and **Publish to GitHub Pages**.
 4. **Check demo login works online**.

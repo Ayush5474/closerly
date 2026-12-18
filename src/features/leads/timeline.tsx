@@ -6,12 +6,18 @@ import { statusInfo } from "@/features/leads/constants";
 import type { LeadEvent } from "@/features/leads/queries";
 import { formatDate } from "@/lib/format";
 
-type Names = { people: Map<string, string>; reasons: Map<string, string> };
+type Names = {
+  people: Map<string, string>;
+  reasons: Map<string, string>;
+  stages?: Map<string, string>;
+};
 
 function describe(e: LeadEvent, names: Names): string {
   const d = (e.data ?? {}) as Record<string, unknown>;
   const person = (id: unknown) =>
     typeof id === "string" ? (names.people.get(id) ?? "someone") : "nobody";
+  const stage = (id: unknown) =>
+    typeof id === "string" ? (names.stages?.get(id) ?? "a stage") : "a stage";
   switch (e.event_type) {
     case "created": {
       const via = d.via === "import" ? " (CSV import)" : "";
@@ -31,6 +37,18 @@ function describe(e: LeadEvent, names: Names): string {
       return d.notes ? `Notes updated: “${String(d.notes).slice(0, 140)}”` : "Notes cleared";
     case "updated":
       return `Updated ${Array.isArray(d.fields) ? d.fields.join(", ") : "details"}`;
+    case "deal_created":
+      return `Deal “${d.title}” created in ${stage(d.stage_id)}${d.owner_id ? `, owner ${person(d.owner_id)}` : ""}`;
+    case "deal_stage_changed": {
+      const reason =
+        typeof d.reason_id === "string" ? ` – ${names.reasons.get(d.reason_id) ?? ""}` : "";
+      const note = d.note ? `: “${d.note}”` : "";
+      return `Deal “${d.title}”: ${stage(d.from)} → ${stage(d.to)}${reason}${note}`;
+    }
+    case "deal_assigned":
+      return `Deal “${d.title}” assigned to ${person(d.to)}${d.from ? ` (was ${person(d.from)})` : ""}`;
+    case "deal_updated":
+      return `Deal “${d.title}”: updated ${Array.isArray(d.fields) ? d.fields.join(", ") : "details"}`;
     default:
       return e.event_type.replace(/_/g, " ");
   }
