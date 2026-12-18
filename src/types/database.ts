@@ -23,6 +23,110 @@ export type Database = {
   };
   public: {
     Tables: {
+      activities: {
+        Row: {
+          call_direction: string | null;
+          call_duration_sec: number | null;
+          completed_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          deal_id: string | null;
+          due_at: string | null;
+          id: string;
+          lead_id: string | null;
+          notes: string | null;
+          org_id: string;
+          outcome_id: string | null;
+          overdue_notified_at: string | null;
+          owner_id: string | null;
+          title: string;
+          type: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          call_direction?: string | null;
+          call_duration_sec?: number | null;
+          completed_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deal_id?: string | null;
+          due_at?: string | null;
+          id?: string;
+          lead_id?: string | null;
+          notes?: string | null;
+          org_id: string;
+          outcome_id?: string | null;
+          overdue_notified_at?: string | null;
+          owner_id?: string | null;
+          title: string;
+          type: string;
+          updated_at?: string;
+        };
+        Update: {
+          call_direction?: string | null;
+          call_duration_sec?: number | null;
+          completed_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deal_id?: string | null;
+          due_at?: string | null;
+          id?: string;
+          lead_id?: string | null;
+          notes?: string | null;
+          org_id?: string;
+          outcome_id?: string | null;
+          overdue_notified_at?: string | null;
+          owner_id?: string | null;
+          title?: string;
+          type?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "activities_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "activities_deal_id_fkey";
+            columns: ["deal_id"];
+            isOneToOne: false;
+            referencedRelation: "deals";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "activities_lead_id_fkey";
+            columns: ["lead_id"];
+            isOneToOne: false;
+            referencedRelation: "leads";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "activities_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "activities_outcome_id_fkey";
+            columns: ["outcome_id"];
+            isOneToOne: false;
+            referencedRelation: "activity_outcomes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "activities_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       activity_outcomes: {
         Row: {
           created_at: string;
@@ -565,6 +669,58 @@ export type Database = {
           },
         ];
       };
+      notifications: {
+        Row: {
+          body: string | null;
+          created_at: string;
+          id: string;
+          link: string | null;
+          org_id: string;
+          read_at: string | null;
+          title: string;
+          type: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body?: string | null;
+          created_at?: string;
+          id?: string;
+          link?: string | null;
+          org_id: string;
+          read_at?: string | null;
+          title: string;
+          type: string;
+          user_id: string;
+        };
+        Update: {
+          body?: string | null;
+          created_at?: string;
+          id?: string;
+          link?: string | null;
+          org_id?: string;
+          read_at?: string | null;
+          title?: string;
+          type?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "notifications_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "notifications_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       organizations: {
         Row: {
           created_at: string;
@@ -759,6 +915,10 @@ export type Database = {
       can_assign_to: { Args: { p_org: string; p_owner: string }; Returns: boolean };
       can_see_owner: { Args: { p_org: string; p_owner: string }; Returns: boolean };
       can_write: { Args: { p_org: string }; Returns: boolean };
+      complete_activity: {
+        Args: { p_id: string; p_notes?: string; p_outcome_id?: string };
+        Returns: undefined;
+      };
       convert_lead: {
         Args: {
           p_expected_close_date?: string;
@@ -768,6 +928,7 @@ export type Database = {
         };
         Returns: string;
       };
+      create_activity: { Args: { p_activity: Json; p_org: string }; Returns: string };
       create_invitation: {
         Args: { p_email?: string; p_manager_id?: string; p_org: string; p_role: string };
         Returns: {
@@ -828,13 +989,26 @@ export type Database = {
           user_id: string;
         }[];
       };
+      mark_all_notifications_read: { Args: { p_org: string }; Returns: undefined };
       move_deal_stage: {
         Args: { p_deal_id: string; p_note?: string; p_reason_id?: string; p_stage_id: string };
         Returns: undefined;
       };
       my_role: { Args: { p_org: string }; Returns: string };
       next_round_robin_owner: { Args: { p_org: string }; Returns: string };
+      notify: {
+        Args: {
+          p_body: string;
+          p_link: string;
+          p_org: string;
+          p_title: string;
+          p_type: string;
+          p_user: string;
+        };
+        Returns: undefined;
+      };
       org_is_writable: { Args: { p_org: string }; Returns: boolean };
+      reopen_activity: { Args: { p_id: string }; Returns: undefined };
       resolve_new_owner: { Args: { p_org: string; p_owner: string }; Returns: string };
       revoke_invitation: { Args: { p_invitation_id: string }; Returns: undefined };
       seed_default_masters: { Args: { p_org: string }; Returns: undefined };
@@ -843,6 +1017,7 @@ export type Database = {
         Returns: undefined;
       };
       shares_org_with: { Args: { p_user: string }; Returns: boolean };
+      sync_overdue_notifications: { Args: { p_org: string }; Returns: number };
       update_member: {
         Args: {
           p_in_round_robin: boolean;
