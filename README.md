@@ -21,11 +21,11 @@ Password for all: `Closerly@123`
 | `manager@closerly.test` | Manager in Demo Traders |
 | `esha@closerly.test`, `eric@closerly.test`, `ekta@closerly.test` | Executives reporting to the manager |
 
-These are fake accounts for testing. Anyone with the link can use them, so don't put real customer data in Demo Traders.
+Demo Traders has 40 demo leads spread across the 3 executives. These are fake accounts for testing. Anyone with the link can use them, so don't put real customer data in Demo Traders.
 
 ### What each push does (Actions tab → "Deploy to GitHub Pages")
 
-1. **Database security tests**: 34 SQL tests on a throwaway database (Org A can never see Org B, roles, read-only after trial).
+1. **Database security tests**: 76 SQL tests on a throwaway database (Org A can never see Org B, roles, lead visibility, duplicates, round-robin, import, read-only after trial).
 2. **Apply database changes online**: new files in `supabase/migrations` + demo data go to the Closerly Supabase project only.
 3. **Build site** and **Publish to GitHub Pages**.
 4. **Check demo login works online**.

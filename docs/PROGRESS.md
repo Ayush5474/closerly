@@ -1,6 +1,6 @@
 # Closerly — Progress Tracker
 
-Last updated: 2026-12-15 (Phase 1 merged)
+Last updated: 2026-12-18 (Phase 2 merged; Phase 3 planned)
 
 ## Phase tracker
 
@@ -8,8 +8,8 @@ Last updated: 2026-12-15 (Phase 1 merged)
 |---|---|---|---|---|
 | 0 | Setup (Next.js static export, Tailwind, shadcn/ui, Supabase CLI, app shell) | Approved & merged | [PR #1](https://github.com/Ayush5474/closerly/pull/1) | Approved by Ayush on 2026-12-14 after testing on GitHub Pages |
 | 1 | Auth, workspaces, roles, invites, trial | Approved & merged | [PR #2](https://github.com/Ayush5474/closerly/pull/2) | Approved by Ayush on 2026-12-15 after testing on GitHub Pages |
-| 2 | Masters, prospects, leads | Not started | — | |
-| 3 | Deals & pipeline | Not started | — | |
+| 2 | Masters, prospects, leads | Approved & merged | [PR #3](https://github.com/Ayush5474/closerly/pull/3) | Approved by Ayush on 2026-12-18 after testing on GitHub Pages |
+| 3 | Deals & pipeline | Planned | — | Plan shared, waiting for "go" |
 | 4 | Activities, My Day, notifications | Not started | — | |
 | 5 | Field visits | Not started | — | |
 | 6 | Dashboard & reports | Not started | — | |
@@ -41,6 +41,13 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | 2026-12-14 | Member emails come from `list_members()` (joins auth.users) instead of a new profiles.email column | Keeps the brief's data model unchanged |
 | 2026-12-14 | An invite can optionally be locked to one email address | Prevents a forwarded link being used by someone else |
 | 2026-12-14 | Workspace expiry is computed from trial_ends_at (no scheduled job) | Read-only starts exactly when the trial ends |
+| 2026-12-15 | "Not interested" uses the Lost reasons master (one list) | Ayush agreed with the Phase 2 plan |
+| 2026-12-15 | Duplicate phone (last 10 digits) or email is blocked per workspace; CSV import skips duplicates | Unique indexes in Postgres; Ayush agreed |
+| 2026-12-15 | No delete for leads; close as Not interested instead | Keeps the full history; Ayush agreed |
+| 2026-12-15 | Masters are switched off, never deleted | Old leads keep their values |
+| 2026-12-15 | Managers also see unassigned leads, so they can assign them | Brief doesn't cover unassigned leads |
+| 2026-12-15 | Executives always own leads they create; only admins/managers import and assign | Matches the role rules in the brief |
+| 2026-12-15 | Each deploy puts the 5 demo accounts back to their seed roles (other members untouched) | The online demo admin had been changed to executive during Phase 1 testing, which hid all demo leads |
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues

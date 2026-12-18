@@ -55,10 +55,16 @@ jobs:
             echo "::error::Missing SUPABASE_PROJECT_REF variable or SUPABASE_ACCESS_TOKEN / SUPABASE_DB_PASSWORD secrets."
             exit 1
           fi
-      # Targets ONLY the Closerly project (SUPABASE_PROJECT_REF). New migrations run once;
-      # seed.sql is written to be safe to run again.
-      - name: Push migrations and demo data
-        run: npx supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --include-seed --skip-vault --yes
+      # Targets ONLY the Closerly project (SUPABASE_PROJECT_REF). New migrations run once.
+      - name: Push migrations
+        run: npx supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --skip-vault --yes
+      # `db push --include-seed` only seeds once, so demo data added in later phases would be missed.
+      # seed.sql is written to be safe to run again (fixed ids, ON CONFLICT DO NOTHING).
+      - name: Load demo data
+        run: |
+          npx supabase db query --remote="$SUPABASE_PROJECT_REF" --file supabase/seed.sql --yes --output-format json
+          npx supabase db query --remote="$SUPABASE_PROJECT_REF" --read-only --output-format json \
+            "select (select count(*) from public.leads) as leads, (select count(*) from public.products) as products"
 
   build:
     name: Build site
@@ -119,3 +125,7 @@ jobs:
             -d '{"p_org":"00000000-0000-4000-b000-000000000001"}' | jq length)
           echo "Demo Traders has $count members"
           test "$count" -ge 5
+          leads=$(curl -sf "$URL/rest/v1/leads?select=id&org_id=eq.00000000-0000-4000-b000-000000000001" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $token" | jq length)
+          echo "Demo Traders has $leads leads"
+          test "$leads" -ge 40
