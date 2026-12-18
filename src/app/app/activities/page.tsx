@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { ActivitiesPage } from "@/features/activities/activities-page";
 
 export const metadata: Metadata = { title: "Activities" };
 
-export default function ActivitiesPage() {
+export default function Page() {
   return (
-    <PagePlaceholder
-      title="Activities"
-      description="Calls, meetings, demos and tasks."
-      phase={4}
-      comingSoon={[
-        "Today / Upcoming / Overdue / Completed",
-        "Call Log",
-        "Tap-to-call and WhatsApp buttons that ask for the outcome",
-      ]}
-    />
+    <Suspense>
+      <ActivitiesPage />
+    </Suspense>
   );
 }

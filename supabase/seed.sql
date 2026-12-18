@@ -190,3 +190,67 @@ begin
   from public.deals d
   where e.event_type = 'deal_created' and (e.data ->> 'deal_id')::uuid = d.id and d.org_id = v_org;
 end $$;
+
+-- ---------------------------------------------------------------------------
+-- Phase 4: demo activities (overdue, today, upcoming and a call log) in Demo Traders.
+-- Times are relative to when the seed first runs, so later on more of them become overdue.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_org constant uuid := '00000000-0000-4000-b000-000000000001';
+  v_types text[] := array['call', 'whatsapp', 'meeting', 'email', 'demo', 'task'];
+  v_today timestamptz := date_trunc('day', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata';
+  v_outcomes uuid[];
+  v_lead record;
+  k int;
+  v_type text;
+begin
+  if exists (select 1 from public.activities where org_id = v_org) then
+    return;  -- already seeded
+  end if;
+  select array_agg(id order by position) into v_outcomes from public.activity_outcomes where org_id = v_org;
+
+  for v_lead in
+    -- rn numbers each executive's leads, so everyone gets a mix of overdue, today, upcoming and done.
+    select l.*, row_number() over (partition by l.owner_id order by l.created_at)::int as rn
+    from public.leads l
+    where l.org_id = v_org and l.status not in ('not_interested') and l.owner_id is not null
+    order by rn, l.created_at
+    limit 30
+  loop
+    k := v_lead.rn;
+    v_type := v_types[1 + (k % 6)];
+    if k % 5 = 0 or k % 5 = 4 then
+      -- Done: a call log entry
+      insert into public.activities (org_id, type, lead_id, owner_id, title, completed_at, outcome_id, notes,
+                                     call_direction, call_duration_sec, created_by, created_at)
+      values (v_org, 'call', v_lead.id, v_lead.owner_id, 'Call with ' || v_lead.name,
+              now() - make_interval(hours => k * 3), v_outcomes[1 + (k % array_length(v_outcomes, 1))],
+              case when k % 2 = 0 then 'Discussed pricing, sending quote.' end,
+              case when k % 3 = 0 then 'incoming' else 'outgoing' end, 60 + (k * 47) % 600,
+              v_lead.owner_id, now() - make_interval(hours => k * 3));
+    else
+      insert into public.activities (org_id, type, lead_id, owner_id, title, due_at, notes, created_by, created_at)
+      values (v_org, v_type, v_lead.id, v_lead.owner_id,
+              case v_type
+                when 'call' then 'Follow-up call with ' || v_lead.name
+                when 'whatsapp' then 'Send catalogue on WhatsApp to ' || v_lead.name
+                when 'meeting' then 'Meeting at ' || coalesce(v_lead.company, v_lead.name)
+                when 'email' then 'Email quotation to ' || v_lead.name
+                when 'demo' then 'Product demo for ' || coalesce(v_lead.company, v_lead.name)
+                else 'Prepare proposal for ' || coalesce(v_lead.company, v_lead.name)
+              end,
+              case k % 5
+                when 1 then now() - make_interval(days => 1 + k % 3, hours => k % 5)   -- overdue
+                when 2 then v_today + make_interval(hours => 17 + k % 3)              -- later today
+                else v_today + make_interval(days => 1 + k % 6, hours => 11)          -- upcoming
+              end,
+              null, v_lead.owner_id, now() - make_interval(days => 3));
+    end if;
+  end loop;
+
+  update public.lead_events e set created_at = a.created_at
+  from public.activities a
+  where e.event_type in ('activity_logged', 'activity_planned') and (e.data ->> 'activity_id')::uuid = a.id
+    and a.org_id = v_org;
+end $$;
