@@ -59,6 +59,101 @@ export type Database = {
           },
         ];
       };
+      deals: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          expected_close_date: string | null;
+          id: string;
+          lead_id: string;
+          lost_at: string | null;
+          lost_reason_id: string | null;
+          org_id: string;
+          owner_id: string | null;
+          stage_id: string;
+          title: string;
+          updated_at: string;
+          value: number;
+          won_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          expected_close_date?: string | null;
+          id?: string;
+          lead_id: string;
+          lost_at?: string | null;
+          lost_reason_id?: string | null;
+          org_id: string;
+          owner_id?: string | null;
+          stage_id: string;
+          title: string;
+          updated_at?: string;
+          value?: number;
+          won_at?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          expected_close_date?: string | null;
+          id?: string;
+          lead_id?: string;
+          lost_at?: string | null;
+          lost_reason_id?: string | null;
+          org_id?: string;
+          owner_id?: string | null;
+          stage_id?: string;
+          title?: string;
+          updated_at?: string;
+          value?: number;
+          won_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "deals_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "deals_lead_id_fkey";
+            columns: ["lead_id"];
+            isOneToOne: false;
+            referencedRelation: "leads";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "deals_lost_reason_id_fkey";
+            columns: ["lost_reason_id"];
+            isOneToOne: false;
+            referencedRelation: "lost_reasons";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "deals_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "deals_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "deals_stage_id_fkey";
+            columns: ["stage_id"];
+            isOneToOne: false;
+            referencedRelation: "pipeline_stages";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       industries: {
         Row: {
           created_at: string;
@@ -659,10 +754,20 @@ export type Database = {
     };
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
+      assign_deal: { Args: { p_deal_id: string; p_owner: string }; Returns: undefined };
       assign_leads: { Args: { p_lead_ids: string[]; p_owner?: string }; Returns: number };
       can_assign_to: { Args: { p_org: string; p_owner: string }; Returns: boolean };
       can_see_owner: { Args: { p_org: string; p_owner: string }; Returns: boolean };
       can_write: { Args: { p_org: string }; Returns: boolean };
+      convert_lead: {
+        Args: {
+          p_expected_close_date?: string;
+          p_lead_id: string;
+          p_title?: string;
+          p_value?: number;
+        };
+        Returns: string;
+      };
       create_invitation: {
         Args: { p_email?: string; p_manager_id?: string; p_org: string; p_role: string };
         Returns: {
@@ -722,6 +827,10 @@ export type Database = {
           role: string;
           user_id: string;
         }[];
+      };
+      move_deal_stage: {
+        Args: { p_deal_id: string; p_note?: string; p_reason_id?: string; p_stage_id: string };
+        Returns: undefined;
       };
       my_role: { Args: { p_org: string }; Returns: string };
       next_round_robin_owner: { Args: { p_org: string }; Returns: string };

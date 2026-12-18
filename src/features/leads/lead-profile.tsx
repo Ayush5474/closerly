@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ConvertButton, LeadDeals } from "@/features/deals/lead-deals";
 import { AssignSheet } from "@/features/leads/assign-sheet";
 import { LeadFormSheet } from "@/features/leads/lead-form-sheet";
 import { useLead, useLeadEvents, usePeople } from "@/features/leads/queries";
@@ -30,11 +31,16 @@ export function LeadProfile() {
   const industries = useMaster(org.id, "industries");
   const products = useMaster(org.id, "products");
   const reasons = useMaster(org.id, "lost_reasons");
+  const stages = useMaster(org.id, "pipeline_stages");
   const [editing, setEditing] = useState(false);
   const [assigning, setAssigning] = useState(false);
   const names = useMemo(
-    () => ({ people: people.names, reasons: nameMap(reasons.data) }),
-    [people.names, reasons.data],
+    () => ({
+      people: people.names,
+      reasons: nameMap(reasons.data),
+      stages: nameMap(stages.data),
+    }),
+    [people.names, reasons.data, stages.data],
   );
 
   if (!id) return <p className="text-sm text-muted-foreground">No lead selected.</p>;
@@ -146,7 +152,10 @@ export function LeadProfile() {
         </div>
       </div>
 
-      <StatusActions lead={l} canWrite={canWrite} />
+      <div className="flex flex-wrap items-center gap-2">
+        <ConvertButton lead={l} canWrite={canWrite} />
+        <StatusActions lead={l} canWrite={canWrite} />
+      </div>
 
       <div className="grid gap-5 lg:grid-cols-5">
         <div className="space-y-5 lg:col-span-3">
@@ -173,11 +182,25 @@ export function LeadProfile() {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Deals, activities and visits</CardTitle>
+              <CardTitle className="text-base">Deals</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <LeadDeals
+                lead={l}
+                role={role}
+                canWrite={canWrite}
+                currency={org.currency}
+                timezone={org.timezone}
+                stages={stages.data ?? []}
+              />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Activities and visits</CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              Convert to opportunity and deals come in Phase 3, activities in Phase 4 and field
-              visits in Phase 5.
+              Activities come in Phase 4 and field visits in Phase 5.
             </CardContent>
           </Card>
         </div>
