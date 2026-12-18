@@ -14,6 +14,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/core";
 import { CalendarDays, Info } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { selectClass } from "@/components/form/field";
@@ -34,7 +35,8 @@ export function PipelineBoard() {
   const deals = useDeals(org.id);
   const people = usePeople(org.id, role);
   const [owner, setOwner] = useState("");
-  const [openId, setOpenId] = useState<string | null>(null);
+  // A notification links to /app/pipeline?deal=<id> to open that deal.
+  const [openId, setOpenId] = useState<string | null>(useSearchParams().get("deal"));
   const [dragId, setDragId] = useState<string | null>(null);
   const mover = useStageMover(org.id, stagesQuery.data);
 

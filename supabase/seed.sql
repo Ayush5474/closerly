@@ -202,7 +202,7 @@ declare
   v_today timestamptz := date_trunc('day', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata';
   v_outcomes uuid[];
   v_lead record;
-  k int := 0;
+  k int;
   v_type text;
 begin
   if exists (select 1 from public.activities where org_id = v_org) then
@@ -211,12 +211,14 @@ begin
   select array_agg(id order by position) into v_outcomes from public.activity_outcomes where org_id = v_org;
 
   for v_lead in
-    select l.* from public.leads l
+    -- rn numbers each executive's leads, so everyone gets a mix of overdue, today, upcoming and done.
+    select l.*, row_number() over (partition by l.owner_id order by l.created_at)::int as rn
+    from public.leads l
     where l.org_id = v_org and l.status not in ('not_interested') and l.owner_id is not null
-    order by l.created_at
+    order by rn, l.created_at
     limit 30
   loop
-    k := k + 1;
+    k := v_lead.rn;
     v_type := v_types[1 + (k % 6)];
     if k % 5 = 0 or k % 5 = 4 then
       -- Done: a call log entry
