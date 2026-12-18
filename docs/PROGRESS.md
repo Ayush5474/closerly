@@ -1,6 +1,6 @@
 # Closerly — Progress Tracker
 
-Last updated: 2026-12-15 (Phase 2 in review)
+Last updated: 2026-12-18 (Phase 2 merged; Phase 3 planned)
 
 ## Phase tracker
 
@@ -8,8 +8,8 @@ Last updated: 2026-12-15 (Phase 2 in review)
 |---|---|---|---|---|
 | 0 | Setup (Next.js static export, Tailwind, shadcn/ui, Supabase CLI, app shell) | Approved & merged | [PR #1](https://github.com/Ayush5474/closerly/pull/1) | Approved by Ayush on 2026-12-14 after testing on GitHub Pages |
 | 1 | Auth, workspaces, roles, invites, trial | Approved & merged | [PR #2](https://github.com/Ayush5474/closerly/pull/2) | Approved by Ayush on 2026-12-15 after testing on GitHub Pages |
-| 2 | Masters, prospects, leads | In review (PR open) | `phase-2-masters-leads` | Live on GitHub Pages for testing |
-| 3 | Deals & pipeline | Not started | — | |
+| 2 | Masters, prospects, leads | Approved & merged | [PR #3](https://github.com/Ayush5474/closerly/pull/3) | Approved by Ayush on 2026-12-18 after testing on GitHub Pages |
+| 3 | Deals & pipeline | Planned | — | Plan shared, waiting for "go" |
 | 4 | Activities, My Day, notifications | Not started | — | |
 | 5 | Field visits | Not started | — | |
 | 6 | Dashboard & reports | Not started | — | |
