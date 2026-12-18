@@ -143,3 +143,50 @@ begin
   update public.lead_events e set created_at = l.created_at
   from public.leads l where l.id = e.lead_id and l.org_id = v_org;
 end $$;
+
+-- ---------------------------------------------------------------------------
+-- Phase 3: 12 demo deals across the pipeline (2 per stage) in Demo Traders
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_org constant uuid := '00000000-0000-4000-b000-000000000001';
+  v_stages uuid[];
+  v_reason uuid;
+  v_lead record;
+  k int := 0;
+  v_stage uuid;
+begin
+  if exists (select 1 from public.deals where org_id = v_org) then
+    return;  -- already seeded
+  end if;
+  select array_agg(id order by position) into v_stages from public.pipeline_stages where org_id = v_org and is_active;
+  select id into v_reason from public.lost_reasons where org_id = v_org order by position limit 1;
+
+  for v_lead in
+    select l.* from public.leads l
+    where l.org_id = v_org and l.status in ('contacted', 'qualified', 'new')
+    order by l.status desc, l.created_at
+    limit 12
+  loop
+    k := k + 1;
+    v_stage := v_stages[1 + ((k - 1) % array_length(v_stages, 1))];
+    update public.leads set status = 'converted' where id = v_lead.id;
+    insert into public.deals (id, org_id, lead_id, owner_id, title, value, stage_id, expected_close_date,
+                              won_at, lost_at, lost_reason_id, created_by, created_at)
+    select md5('closerly-demo-deal-' || k)::uuid, v_org, v_lead.id, v_lead.owner_id,
+           coalesce(v_lead.company, v_lead.name) || ' - ' || (array['Supply order', 'Annual contract', 'Pump upgrade'])[1 + k % 3],
+           coalesce(v_lead.estimated_value, 100000),
+           s.id,
+           current_date + (k * 5 % 40),
+           case when s.is_won then now() - make_interval(days => k) end,
+           case when s.is_lost then now() - make_interval(days => k) end,
+           case when s.is_lost then v_reason end,
+           '00000000-0000-4000-a000-000000000002',
+           now() - make_interval(days => k * 2)
+    from public.pipeline_stages s where s.id = v_stage;
+  end loop;
+
+  update public.lead_events e set created_at = d.created_at
+  from public.deals d
+  where e.event_type = 'deal_created' and (e.data ->> 'deal_id')::uuid = d.id and d.org_id = v_org;
+end $$;
