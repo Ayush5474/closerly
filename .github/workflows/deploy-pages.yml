@@ -146,3 +146,7 @@ jobs:
             -H "apikey: $KEY" -H "Authorization: Bearer $token" | jq length)
           echo "Demo Traders has $acts activities"
           test "$acts" -ge 30
+          visits=$(curl -sf "$URL/rest/v1/field_visits?select=id&org_id=eq.00000000-0000-4000-b000-000000000001" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $token" | jq length)
+          echo "Demo Traders has $visits field visits"
+          test "$visits" -ge 15

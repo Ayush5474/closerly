@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LeadActivities } from "@/features/activities/lead-activities";
+import { LeadVisits } from "@/features/visits/lead-visits";
 import { ConvertButton, LeadDeals } from "@/features/deals/lead-deals";
 import { AssignSheet } from "@/features/leads/assign-sheet";
 import { LeadFormSheet } from "@/features/leads/lead-form-sheet";
@@ -210,8 +211,14 @@ export function LeadProfile() {
             <CardHeader>
               <CardTitle className="text-base">Field visits</CardTitle>
             </CardHeader>
-            <CardContent className="text-sm text-muted-foreground">
-              Field visits come in Phase 5.
+            <CardContent>
+              <LeadVisits
+                lead={l}
+                role={role}
+                canWrite={canWrite}
+                timeZone={org.timezone}
+                currency={org.currency}
+              />
             </CardContent>
           </Card>
         </div>
