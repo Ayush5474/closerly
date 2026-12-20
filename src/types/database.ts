@@ -258,6 +258,118 @@ export type Database = {
           },
         ];
       };
+      field_visits: {
+        Row: {
+          check_in_accuracy_m: number | null;
+          check_in_at: string | null;
+          check_in_lat: number | null;
+          check_in_lng: number | null;
+          check_in_location_status: string | null;
+          check_out_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          deal_id: string | null;
+          expense_amount: number | null;
+          expense_note: string | null;
+          id: string;
+          lead_id: string;
+          mom: string | null;
+          next_step: string | null;
+          org_id: string;
+          outcome: string | null;
+          owner_id: string | null;
+          photo_url: string | null;
+          planned_at: string;
+          purpose: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          check_in_accuracy_m?: number | null;
+          check_in_at?: string | null;
+          check_in_lat?: number | null;
+          check_in_lng?: number | null;
+          check_in_location_status?: string | null;
+          check_out_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deal_id?: string | null;
+          expense_amount?: number | null;
+          expense_note?: string | null;
+          id?: string;
+          lead_id: string;
+          mom?: string | null;
+          next_step?: string | null;
+          org_id: string;
+          outcome?: string | null;
+          owner_id?: string | null;
+          photo_url?: string | null;
+          planned_at: string;
+          purpose?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          check_in_accuracy_m?: number | null;
+          check_in_at?: string | null;
+          check_in_lat?: number | null;
+          check_in_lng?: number | null;
+          check_in_location_status?: string | null;
+          check_out_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deal_id?: string | null;
+          expense_amount?: number | null;
+          expense_note?: string | null;
+          id?: string;
+          lead_id?: string;
+          mom?: string | null;
+          next_step?: string | null;
+          org_id?: string;
+          outcome?: string | null;
+          owner_id?: string | null;
+          photo_url?: string | null;
+          planned_at?: string;
+          purpose?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "field_visits_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "field_visits_deal_id_fkey";
+            columns: ["deal_id"];
+            isOneToOne: false;
+            referencedRelation: "deals";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "field_visits_lead_id_fkey";
+            columns: ["lead_id"];
+            isOneToOne: false;
+            referencedRelation: "leads";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "field_visits_org_id_fkey";
+            columns: ["org_id"];
+            isOneToOne: false;
+            referencedRelation: "organizations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "field_visits_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       industries: {
         Row: {
           created_at: string;
@@ -915,6 +1027,17 @@ export type Database = {
       can_assign_to: { Args: { p_org: string; p_owner: string }; Returns: boolean };
       can_see_owner: { Args: { p_org: string; p_owner: string }; Returns: boolean };
       can_write: { Args: { p_org: string }; Returns: boolean };
+      check_in_visit: {
+        Args: {
+          p_accuracy_m?: number;
+          p_id: string;
+          p_lat?: number;
+          p_lng?: number;
+          p_location_status?: string;
+        };
+        Returns: undefined;
+      };
+      check_out_visit: { Args: { p_details: Json; p_id: string }; Returns: undefined };
       complete_activity: {
         Args: { p_id: string; p_notes?: string; p_outcome_id?: string };
         Returns: undefined;
@@ -1008,6 +1131,7 @@ export type Database = {
         Returns: undefined;
       };
       org_is_writable: { Args: { p_org: string }; Returns: boolean };
+      plan_visit: { Args: { p_org: string; p_visit: Json }; Returns: string };
       reopen_activity: { Args: { p_id: string }; Returns: undefined };
       resolve_new_owner: { Args: { p_org: string; p_owner: string }; Returns: string };
       revoke_invitation: { Args: { p_invitation_id: string }; Returns: undefined };
@@ -1029,6 +1153,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      visit_photo_access: { Args: { p_name: string; p_upload: boolean }; Returns: boolean };
     };
     Enums: {
       [_ in never]: never;
