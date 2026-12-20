@@ -13,10 +13,15 @@ export function SupabaseStatus() {
     queryKey: ["supabase-health"],
     enabled: isSupabaseConfigured,
     queryFn: async () => {
-      const res = await fetch(`${env.supabaseUrl}/auth/v1/health`, {
-        headers: { apikey: env.supabaseAnonKey },
-      });
-      return res.ok;
+      // Any answer from the server means it is reachable; only a network error means it isn't.
+      try {
+        const res = await fetch(`${env.supabaseUrl}/auth/v1/health`, {
+          headers: { apikey: env.supabaseAnonKey },
+        });
+        return res.status < 500;
+      } catch {
+        return false;
+      }
     },
   });
 

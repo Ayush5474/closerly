@@ -114,6 +114,12 @@ jobs:
       URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
       KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
     steps:
+      - name: Home page Supabase check answers
+        run: |
+          base="${URL%/}"
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "apikey: $KEY" "$base/auth/v1/health")
+          echo "Supabase health check answered $code (with a doubled slash: $(curl -s -o /dev/null -w "%{http_code}" -H "apikey: $KEY" "$base//auth/v1/health"))"
+          test "$code" -lt 500
       - name: Log in as the demo admin and list the team
         run: |
           token=$(curl -sf -X POST "$URL/auth/v1/token?grant_type=password" \
