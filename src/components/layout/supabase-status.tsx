@@ -13,12 +13,11 @@ export function SupabaseStatus() {
     queryKey: ["supabase-health"],
     enabled: isSupabaseConfigured,
     queryFn: async () => {
-      // Any answer from the server means it is reachable; only a network error means it isn't.
+      // "no-cors" skips the browser's cross-site rules: any answer from the server means it is
+      // reachable, and only a network error means it isn't.
       try {
-        const res = await fetch(`${env.supabaseUrl}/auth/v1/health`, {
-          headers: { apikey: env.supabaseAnonKey },
-        });
-        return res.status < 500;
+        await fetch(`${env.supabaseUrl}/auth/v1/health`, { mode: "no-cors", cache: "no-store" });
+        return true;
       } catch {
         return false;
       }

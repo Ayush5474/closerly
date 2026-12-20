@@ -120,6 +120,9 @@ jobs:
           code=$(curl -s -o /dev/null -w "%{http_code}" -H "apikey: $KEY" "$base/auth/v1/health")
           echo "Supabase health check answered $code (with a doubled slash: $(curl -s -o /dev/null -w "%{http_code}" -H "apikey: $KEY" "$base//auth/v1/health"))"
           test "$code" -lt 500
+          echo "Browser cross-site (CORS) answer for the health check:"
+          curl -s -o /dev/null -D - -X OPTIONS "$base/auth/v1/health" -H "Origin: https://ayush5474.github.io" \
+            -H "Access-Control-Request-Method: GET" -H "Access-Control-Request-Headers: apikey" | grep -i "^HTTP\|access-control" || true
       - name: Log in as the demo admin and list the team
         run: |
           token=$(curl -sf -X POST "$URL/auth/v1/token?grant_type=password" \
