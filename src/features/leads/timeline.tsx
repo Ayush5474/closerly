@@ -10,7 +10,18 @@ type Names = {
   people: Map<string, string>;
   reasons: Map<string, string>;
   stages?: Map<string, string>;
+  outcomes?: Map<string, string>;
 };
+
+const typeLabel = (t: unknown) =>
+  ({
+    call: "Call",
+    whatsapp: "WhatsApp",
+    email: "Email",
+    meeting: "Meeting",
+    demo: "Demo",
+    task: "Task",
+  })[String(t)] ?? "Activity";
 
 function describe(e: LeadEvent, names: Names): string {
   const d = (e.data ?? {}) as Record<string, unknown>;
@@ -47,6 +58,23 @@ function describe(e: LeadEvent, names: Names): string {
     }
     case "deal_assigned":
       return `Deal “${d.title}” assigned to ${person(d.to)}${d.from ? ` (was ${person(d.from)})` : ""}`;
+    case "activity_planned":
+      return `${typeLabel(d.type)} planned: “${d.title}”${d.owner_id ? ` for ${person(d.owner_id)}` : ""}`;
+    case "activity_logged":
+    case "activity_completed": {
+      const outcome =
+        typeof d.outcome_id === "string" ? ` – ${names.outcomes?.get(d.outcome_id) ?? ""}` : "";
+      const call =
+        d.call_direction && typeof d.call_duration_sec === "number"
+          ? ` (${d.call_direction}, ${Math.floor(d.call_duration_sec / 60)}m ${d.call_duration_sec % 60}s)`
+          : d.call_direction
+            ? ` (${d.call_direction})`
+            : "";
+      const note = d.notes ? `: “${String(d.notes).slice(0, 140)}”` : "";
+      return `${typeLabel(d.type)} done: “${d.title}”${call}${outcome}${note}`;
+    }
+    case "activity_reopened":
+      return `${typeLabel(d.type)} reopened: “${d.title}”`;
     case "deal_updated":
       return `Deal “${d.title}”: updated ${Array.isArray(d.fields) ? d.fields.join(", ") : "details"}`;
     default:

@@ -1,6 +1,6 @@
 # Closerly — Progress Tracker
 
-Last updated: 2026-12-18 (Phase 3 merged; Phase 4 planned)
+Last updated: 2026-12-20 (Phase 4 merged; Phase 5 planned)
 
 ## Phase tracker
 
@@ -10,8 +10,8 @@ Last updated: 2026-12-18 (Phase 3 merged; Phase 4 planned)
 | 1 | Auth, workspaces, roles, invites, trial | Approved & merged | [PR #2](https://github.com/Ayush5474/closerly/pull/2) | Approved by Ayush on 2026-12-15 after testing on GitHub Pages |
 | 2 | Masters, prospects, leads | Approved & merged | [PR #3](https://github.com/Ayush5474/closerly/pull/3) | Approved by Ayush on 2026-12-18 after testing on GitHub Pages |
 | 3 | Deals & pipeline | Approved & merged | [PR #4](https://github.com/Ayush5474/closerly/pull/4) | Approved by Ayush on 2026-12-18 after testing on GitHub Pages |
-| 4 | Activities, My Day, notifications | Planned | — | Plan shared, waiting for "go" |
-| 5 | Field visits | Not started | — | |
+| 4 | Activities, My Day, notifications | Approved & merged | [PR #5](https://github.com/Ayush5474/closerly/pull/5) | Approved by Ayush on 2026-12-20 after testing on GitHub Pages |
+| 5 | Field visits | Planned | — | Plan shared, waiting for "go" |
 | 6 | Dashboard & reports | Not started | — | |
 | 7 | PWA, polish, GitHub Pages | Not started | — | |
 
@@ -53,6 +53,10 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | 2026-12-18 | Won/Lost deals can be reopened; every stage change goes on the lead timeline | Mistakes can be fixed without losing history |
 | 2026-12-18 | Deal visibility uses the same owner rules as leads; stage and owner change only through database functions | Rules live in Postgres |
 | 2026-12-18 | On phones, press and hold a card to drag it; tapping opens the deal with a Stage picker | Normal swipes still scroll the board |
+| 2026-12-19 | Overdue reminders are created when the bell refreshes (every minute while the app is open) instead of a separate database job | Notifications are in-app only, so this gives the same result with nothing extra to run or pay for |
+| 2026-12-19 | No notifications for CSV imports or demo data | Would flood the bell |
+| 2026-12-19 | Executives plan activities only for themselves; admins/managers can plan for their team; activities are never deleted | Ayush said "go" on the Phase 4 plan |
+| 2026-12-19 | My Day progress = activities due today plus anything logged done today | Quick-logged calls count towards the day |
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues

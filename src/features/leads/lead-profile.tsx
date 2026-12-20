@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { LeadActivities } from "@/features/activities/lead-activities";
 import { ConvertButton, LeadDeals } from "@/features/deals/lead-deals";
 import { AssignSheet } from "@/features/leads/assign-sheet";
 import { LeadFormSheet } from "@/features/leads/lead-form-sheet";
@@ -32,6 +33,7 @@ export function LeadProfile() {
   const products = useMaster(org.id, "products");
   const reasons = useMaster(org.id, "lost_reasons");
   const stages = useMaster(org.id, "pipeline_stages");
+  const outcomes = useMaster(org.id, "activity_outcomes");
   const [editing, setEditing] = useState(false);
   const [assigning, setAssigning] = useState(false);
   const names = useMemo(
@@ -39,8 +41,9 @@ export function LeadProfile() {
       people: people.names,
       reasons: nameMap(reasons.data),
       stages: nameMap(stages.data),
+      outcomes: nameMap(outcomes.data),
     }),
-    [people.names, reasons.data, stages.data],
+    [people.names, reasons.data, stages.data, outcomes.data],
   );
 
   if (!id) return <p className="text-sm text-muted-foreground">No lead selected.</p>;
@@ -197,10 +200,18 @@ export function LeadProfile() {
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Activities and visits</CardTitle>
+              <CardTitle className="text-base">Activities</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <LeadActivities lead={l} role={role} canWrite={canWrite} timeZone={org.timezone} />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Field visits</CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              Activities come in Phase 4 and field visits in Phase 5.
+              Field visits come in Phase 5.
             </CardContent>
           </Card>
         </div>
