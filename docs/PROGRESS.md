@@ -1,6 +1,6 @@
 # Closerly — Progress Tracker
 
-Last updated: 2026-12-20 (Phase 5 in review)
+Last updated: 2026-12-21 (Phase 5 merged, Phase 6 planned)
 
 ## Phase tracker
 
@@ -11,8 +11,8 @@ Last updated: 2026-12-20 (Phase 5 in review)
 | 2 | Masters, prospects, leads | Approved & merged | [PR #3](https://github.com/Ayush5474/closerly/pull/3) | Approved by Ayush on 2026-12-18 after testing on GitHub Pages |
 | 3 | Deals & pipeline | Approved & merged | [PR #4](https://github.com/Ayush5474/closerly/pull/4) | Approved by Ayush on 2026-12-18 after testing on GitHub Pages |
 | 4 | Activities, My Day, notifications | Approved & merged | [PR #5](https://github.com/Ayush5474/closerly/pull/5) | Approved by Ayush on 2026-12-20 after testing on GitHub Pages |
-| 5 | Field visits | In review (PR open) | `phase-5-field-visits` | Live on GitHub Pages for testing |
-| 6 | Dashboard & reports | Not started | — | |
+| 5 | Field visits | Approved & merged | [PR #7](https://github.com/Ayush5474/closerly/pull/7) | Approved by Ayush on 2026-12-21 after testing on GitHub Pages |
+| 6 | Dashboard & reports | Planned | — | Waiting for Ayush's "go" |
 | 7 | PWA, polish, GitHub Pages | Not started | — | |
 
 Status values: Not started · Planned · In progress · In review (PR open) · Approved & merged
