@@ -150,3 +150,9 @@ jobs:
             -H "apikey: $KEY" -H "Authorization: Bearer $token" | jq length)
           echo "Demo Traders has $visits field visits"
           test "$visits" -ge 15
+          total=$(curl -sf -X POST "$URL/rest/v1/rpc/dashboard_summary" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
+            -d "{\"p_org\":\"00000000-0000-4000-b000-000000000001\",\"p_from\":\"$(date -u -d '-30 days' +%FT%TZ)\",\"p_to\":\"$(date -u -d '+1 day' +%FT%TZ)\"}" \
+            | jq .cards.total_leads)
+          echo "Dashboard shows $total leads"
+          test "$total" -ge 30
