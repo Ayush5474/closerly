@@ -104,8 +104,12 @@ begin
       'full_name', coalesce(nullif(p.full_name, ''), 'Unnamed'),
       'role', m.role,
       'monthly_target', m.monthly_target,
+      -- A manager's target is for their team, so it counts their own wins plus their reports' wins.
       'won_this_month', (select coalesce(sum(d.value), 0) from public.deals d where d.org_id = p_org
-                           and d.owner_id = m.user_id and d.won_at >= b.month_start and d.won_at < b.month_end),
+                           and d.won_at >= b.month_start and d.won_at < b.month_end
+                           and (d.owner_id = m.user_id or (m.role = 'manager' and d.owner_id in (
+                             select r.user_id from public.memberships r
+                             where r.org_id = p_org and r.manager_id = m.user_id)))),
       'activities_done', (select count(*) from public.activities a where a.org_id = p_org
                            and a.owner_id = m.user_id and a.completed_at >= p_from and a.completed_at < p_to),
       'visits_done', (select count(*) from public.field_visits v where v.org_id = p_org

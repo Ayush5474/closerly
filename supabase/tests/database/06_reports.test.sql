@@ -1,7 +1,7 @@
 -- Phase 6 tests: dashboard and reports count only what each person is allowed to see.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(30);
+select plan(31);
 
 create function pg_temp.act_as(p_user uuid) returns void language plpgsql as $$
 begin
@@ -105,6 +105,7 @@ select is((pg_temp.stage(pg_temp.dash(), 'Lost')->>'value')::numeric, 20000::num
 select is((pg_temp.member(pg_temp.dash(), 'a0000000-0000-4000-8000-000000000003')->>'activities_done')::int, 2, 'admin: E1 did 2 activities');
 select is((pg_temp.member(pg_temp.dash(), 'a0000000-0000-4000-8000-000000000003')->>'visits_done')::int, 1, 'admin: E1 did 1 visit');
 select is((pg_temp.member(pg_temp.dash(), 'a0000000-0000-4000-8000-000000000005')->>'monthly_target')::numeric, 300000::numeric, 'admin: E3 target is shown');
+select is((pg_temp.member(pg_temp.dash(), 'a0000000-0000-4000-8000-000000000002')->>'won_this_month')::numeric, 50000::numeric, 'admin: manager''s target progress counts the team''s wins');
 
 -- ---------------------------------------------------------------------------
 -- Dashboard: manager sees own team, executive sees only themselves

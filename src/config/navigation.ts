@@ -38,7 +38,7 @@ export const appNav: NavItem[] = [
   { label: "Visits", href: "/app/visits", icon: MapPin },
   { label: "Notifications", href: "/app/notifications", icon: Bell },
   { label: "Team", href: "/app/team", icon: Users, roles: ["admin", "manager"] },
-  { label: "Reports", href: "/app/reports", icon: BarChart3, roles: ["admin", "manager"] },
+  { label: "Reports", href: "/app/reports", icon: BarChart3 },
   { label: "Settings", href: "/app/settings", icon: Settings, roles: ["admin"] },
 ];
 

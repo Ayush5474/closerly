@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { ReportsPage } from "@/features/reports/reports-page";
 
 export const metadata: Metadata = { title: "Reports" };
 
-export default function ReportsPage() {
+export default function Page() {
   return (
-    <PagePlaceholder
-      title="Reports"
-      description="Conversion, executive, activity and visit reports."
-      phase={6}
-      comingSoon={["Filters", "Charts", "CSV export"]}
-    />
+    <Suspense>
+      <ReportsPage />
+    </Suspense>
   );
 }
