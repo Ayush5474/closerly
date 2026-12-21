@@ -1,6 +1,6 @@
 # Closerly — Progress Tracker
 
-Last updated: 2026-12-20 (Phase 4 merged; Phase 5 planned)
+Last updated: 2026-12-20 (Phase 5 in review)
 
 ## Phase tracker
 
@@ -11,7 +11,7 @@ Last updated: 2026-12-20 (Phase 4 merged; Phase 5 planned)
 | 2 | Masters, prospects, leads | Approved & merged | [PR #3](https://github.com/Ayush5474/closerly/pull/3) | Approved by Ayush on 2026-12-18 after testing on GitHub Pages |
 | 3 | Deals & pipeline | Approved & merged | [PR #4](https://github.com/Ayush5474/closerly/pull/4) | Approved by Ayush on 2026-12-18 after testing on GitHub Pages |
 | 4 | Activities, My Day, notifications | Approved & merged | [PR #5](https://github.com/Ayush5474/closerly/pull/5) | Approved by Ayush on 2026-12-20 after testing on GitHub Pages |
-| 5 | Field visits | Planned | — | Plan shared, waiting for "go" |
+| 5 | Field visits | In review (PR open) | `phase-5-field-visits` | Live on GitHub Pages for testing |
 | 6 | Dashboard & reports | Not started | — | |
 | 7 | PWA, polish, GitHub Pages | Not started | — | |
 
@@ -57,6 +57,10 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | 2026-12-19 | No notifications for CSV imports or demo data | Would flood the bell |
 | 2026-12-19 | Executives plan activities only for themselves; admins/managers can plan for their team; activities are never deleted | Ayush said "go" on the Phase 4 plan |
 | 2026-12-19 | My Day progress = activities due today plus anything logged done today | Quick-logged calls count towards the day |
+| 2026-12-20 | Home page Supabase check trims the URL and treats any server answer as reachable (PR #6) | Ayush saw "not reachable"; server answered fine from GitHub, likely a network block on his side |
+| 2026-12-20 | Visit photos: compressed in the browser (max 1280 px JPEG), private bucket `visit-photos`, path org/visit/file; view = can see the visit, upload = visit owner | Ayush said "go" on the Phase 5 plan |
+| 2026-12-20 | Check-in time comes from the server; check-in time/GPS never editable; plan can't change after check-in; only the visit owner checks in/out | Keeps field data honest |
+| 2026-12-20 | Missed = planned before today and never checked in; no delete, no expense approval | Ayush said "go" on the Phase 5 plan |
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues

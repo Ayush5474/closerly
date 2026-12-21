@@ -15,6 +15,8 @@ import { ActivityItem } from "@/features/activities/activity-item";
 import { useMyDay, type Activity } from "@/features/activities/queries";
 import { useAuth } from "@/features/auth/auth-provider";
 import { nameMap, useMaster } from "@/features/masters/queries";
+import { useMyVisitsToday } from "@/features/visits/queries";
+import { VisitCard } from "@/features/visits/visit-card";
 import { useCurrentOrg } from "@/features/workspace/workspace-provider";
 import { errorMessage } from "@/lib/errors";
 import { formatInTimeZone } from "date-fns-tz";
@@ -23,6 +25,7 @@ export function MyDay() {
   const { org, role, canWrite } = useCurrentOrg();
   const { user } = useAuth();
   const day = useMyDay(org.id, user?.id ?? "", org.timezone);
+  const visits = useMyVisitsToday(org.id, user?.id ?? "", org.timezone);
   const outcomes = useMaster(org.id, "activity_outcomes");
   const outcomeNames = nameMap(outcomes.data);
   const [form, setForm] = useState<{ mode: ActivityFormMode; type?: string } | null>(null);
@@ -126,14 +129,34 @@ export function MyDay() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <MapPin className="size-4" /> Planned visits
+            <MapPin className="size-4" /> Today&apos;s visits ({visits.data?.length ?? 0})
           </CardTitle>
         </CardHeader>
-        <CardContent className="text-sm text-muted-foreground">
-          Field visits come in Phase 5.{" "}
-          <Link href="/app/activities?tab=upcoming" className="text-primary hover:underline">
-            See upcoming activities
-          </Link>
+        <CardContent>
+          {visits.isPending ? (
+            <Skeleton className="h-16 w-full" />
+          ) : visits.error ? (
+            <p className="text-sm text-destructive">{errorMessage(visits.error)}</p>
+          ) : visits.data.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              No visits today.{" "}
+              <Link href="/app/visits?tab=upcoming" className="text-primary hover:underline">
+                See upcoming visits
+              </Link>
+            </p>
+          ) : (
+            <ul className="divide-y">
+              {visits.data.map((v) => (
+                <VisitCard
+                  key={v.id}
+                  visit={v}
+                  timeZone={org.timezone}
+                  currency={org.currency}
+                  canWrite={canWrite}
+                />
+              ))}
+            </ul>
+          )}
         </CardContent>
       </Card>
 

@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { VisitsPage } from "@/features/visits/visits-page";
 
-export const metadata: Metadata = { title: "Field visits" };
+export const metadata: Metadata = { title: "Visits" };
 
-export default function VisitsPage() {
+export default function Page() {
   return (
-    <PagePlaceholder
-      title="Field visits"
-      description="Plan and record visits to customers."
-      phase={5}
-      comingSoon={[
-        "Plan a visit",
-        "GPS check-in and check-out",
-        "Outcome, minutes of meeting and next step",
-        "Expense and photo",
-      ]}
-    />
+    <Suspense>
+      <VisitsPage />
+    </Suspense>
   );
 }

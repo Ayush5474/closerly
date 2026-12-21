@@ -73,6 +73,22 @@ function describe(e: LeadEvent, names: Names): string {
       const note = d.notes ? `: “${String(d.notes).slice(0, 140)}”` : "";
       return `${typeLabel(d.type)} done: “${d.title}”${call}${outcome}${note}`;
     }
+    case "visit_planned":
+      return `Visit planned${d.purpose ? `: “${d.purpose}”` : ""}${d.owner_id ? ` for ${person(d.owner_id)}` : ""}`;
+    case "visit_rescheduled":
+      return "Visit rescheduled";
+    case "visit_checked_in":
+      return d.location === "ok"
+        ? `Checked in at the visit (location saved${typeof d.accuracy_m === "number" ? `, within ${d.accuracy_m} m` : ""})`
+        : "Checked in at the visit (location not available)";
+    case "visit_checked_out": {
+      const extra = [
+        typeof d.minutes === "number" ? `${d.minutes} min` : null,
+        d.outcome ? `“${d.outcome}”` : null,
+        d.next_step ? `next: ${d.next_step}` : null,
+      ].filter(Boolean);
+      return `Visit finished${extra.length ? `: ${extra.join(" · ")}` : ""}`;
+    }
     case "activity_reopened":
       return `${typeLabel(d.type)} reopened: “${d.title}”`;
     case "deal_updated":

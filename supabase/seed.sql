@@ -254,3 +254,65 @@ begin
   where e.event_type in ('activity_logged', 'activity_planned') and (e.data ->> 'activity_id')::uuid = a.id
     and a.org_id = v_org;
 end $$;
+
+-- ---------------------------------------------------------------------------
+-- Phase 5: demo field visits in Demo Traders. For each executive: one later today, one upcoming,
+-- one completed (with GPS, MOM and expense), one completed without location, and one missed.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  v_org constant uuid := '00000000-0000-4000-b000-000000000001';
+  v_today timestamptz := date_trunc('day', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata';
+  v_lead record;
+  v_in timestamptz;
+begin
+  if exists (select 1 from public.field_visits where org_id = v_org) then
+    return;  -- already seeded
+  end if;
+
+  for v_lead in
+    select l.*, row_number() over (partition by l.owner_id order by l.created_at desc)::int as rn
+    from public.leads l
+    where l.org_id = v_org and l.status not in ('not_interested', 'prospect') and l.owner_id is not null
+    order by rn
+    limit 15
+  loop
+    case v_lead.rn
+      when 1 then
+        insert into public.field_visits (org_id, lead_id, owner_id, planned_at, purpose, created_by)
+        values (v_org, v_lead.id, v_lead.owner_id,
+                least(v_today + interval '23 hours 50 minutes', greatest(v_today + interval '18 hours', now() + interval '30 minutes')),
+                'Show samples to ' || coalesce(v_lead.company, v_lead.name), v_lead.owner_id);
+      when 2 then
+        insert into public.field_visits (org_id, lead_id, owner_id, planned_at, purpose, created_by)
+        values (v_org, v_lead.id, v_lead.owner_id, v_today + interval '2 days 11 hours',
+                'Site survey', '00000000-0000-4000-a000-000000000002');
+      when 3, 4 then
+        v_in := v_today - make_interval(days => v_lead.rn - 1) + interval '11 hours 5 minutes';
+        insert into public.field_visits (org_id, lead_id, owner_id, planned_at, purpose, created_by)
+        values (v_org, v_lead.id, v_lead.owner_id, v_today - make_interval(days => v_lead.rn - 1) + interval '11 hours',
+                'Price negotiation', v_lead.owner_id);
+        update public.field_visits
+        set check_in_at = v_in,
+            check_in_lat = case when v_lead.rn = 3 then 18.5204 + (random() - 0.5) / 50 end,
+            check_in_lng = case when v_lead.rn = 3 then 73.8567 + (random() - 0.5) / 50 end,
+            check_in_accuracy_m = case when v_lead.rn = 3 then 12 + round((random() * 30)::numeric) end,
+            check_in_location_status = case when v_lead.rn = 3 then 'ok' else 'denied' end,
+            check_out_at = v_in + interval '42 minutes',
+            outcome = case when v_lead.rn = 3 then 'Agreed on price, waiting for PO' else 'Owner not available, met purchase manager' end,
+            mom = case when v_lead.rn = 3 then E'- Discussed bulk discount of 5%\n- Delivery in 2 weeks\n- They will share PO by Friday' end,
+            next_step = case when v_lead.rn = 3 then 'Follow up for PO on Friday' else 'Visit again next week' end,
+            expense_amount = case when v_lead.rn = 3 then 350 else 120 end,
+            expense_note = case when v_lead.rn = 3 then 'Auto fare + parking' else 'Bus fare' end
+        where lead_id = v_lead.id and org_id = v_org and check_in_at is null;
+      else
+        insert into public.field_visits (org_id, lead_id, owner_id, planned_at, purpose, created_by)
+        values (v_org, v_lead.id, v_lead.owner_id, v_today - interval '1 day' + interval '15 hours',
+                'Collect cheque', v_lead.owner_id);
+    end case;
+  end loop;
+
+  update public.lead_events e set created_at = v.created_at
+  from public.field_visits v
+  where e.event_type = 'visit_planned' and (e.data ->> 'visit_id')::uuid = v.id and v.org_id = v_org;
+end $$;

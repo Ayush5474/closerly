@@ -6,6 +6,7 @@ import {
   Bell,
   Briefcase,
   CheckCheck,
+  MapPin,
   UserSquare2,
   type LucideIcon,
 } from "lucide-react";
@@ -24,6 +25,7 @@ const icons: Record<string, LucideIcon> = {
   deal_assigned: Briefcase,
   activity_assigned: Bell,
   activity_overdue: AlarmClock,
+  visit_assigned: MapPin,
 };
 
 export function NotificationsPage() {
