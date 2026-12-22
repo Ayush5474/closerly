@@ -1,6 +1,6 @@
 # Closerly — Progress Tracker
 
-Last updated: 2026-12-21 (Phase 5 merged, Phase 6 planned)
+Last updated: 2026-12-21 (Phase 6 in review)
 
 ## Phase tracker
 
@@ -12,7 +12,7 @@ Last updated: 2026-12-21 (Phase 5 merged, Phase 6 planned)
 | 3 | Deals & pipeline | Approved & merged | [PR #4](https://github.com/Ayush5474/closerly/pull/4) | Approved by Ayush on 2026-12-18 after testing on GitHub Pages |
 | 4 | Activities, My Day, notifications | Approved & merged | [PR #5](https://github.com/Ayush5474/closerly/pull/5) | Approved by Ayush on 2026-12-20 after testing on GitHub Pages |
 | 5 | Field visits | Approved & merged | [PR #7](https://github.com/Ayush5474/closerly/pull/7) | Approved by Ayush on 2026-12-21 after testing on GitHub Pages |
-| 6 | Dashboard & reports | Planned | — | Waiting for Ayush's "go" |
+| 6 | Dashboard & reports | In review (PR open) | `phase-6-dashboard-reports` | Live on GitHub Pages for testing |
 | 7 | PWA, polish, GitHub Pages | Not started | — | |
 
 Status values: Not started · Planned · In progress · In review (PR open) · Approved & merged
@@ -61,11 +61,17 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | 2026-12-20 | Visit photos: compressed in the browser (max 1280 px JPEG), private bucket `visit-photos`, path org/visit/file; view = can see the visit, upload = visit owner | Ayush said "go" on the Phase 5 plan |
 | 2026-12-20 | Check-in time comes from the server; check-in time/GPS never editable; plan can't change after check-in; only the visit owner checks in/out | Keeps field data honest |
 | 2026-12-20 | Missed = planned before today and never checked in; no delete, no expense approval | Ayush said "go" on the Phase 5 plan |
+| 2026-12-21 | Reports: leads by source/status, won & lost deals (+ lost reasons), activities per person, field visits per person; each with date range, person filter and CSV | Ayush confirmed the 4 reports and said "go" |
+| 2026-12-21 | Executives get Reports with their own data only; Dashboard stays for admin and manager | Ayush's decision |
+| 2026-12-21 | Dashboard and reports are Postgres functions that run as the caller, so row level security decides what is counted | Same rules as the rest of the app, nothing new to secure |
+| 2026-12-21 | A manager's monthly target counts their team's wins; the team total adds executives' targets so nothing is counted twice | Avoids a double count when both manager and executives have targets |
+| 2026-12-21 | Charts are simple CSS bars, no chart library | Keeps the app fast on phones |
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues
 - None open. Home page shows "Supabase: not connected yet" until the hosted Supabase project is added in Phase 1 (expected).
 
 ## Open questions
+- Some Indian networks (often Jio/Airtel mobile) block supabase.co, so the app can't log in there. Optional fix ready: a free Cloudflare Worker proxy (`cloudflare/supabase-proxy.js` on branch `supabase-proxy`). Waiting on Ayush if he wants it.
 - Supabase access token used by GitHub Actions expires around 2027-03-14 (90 days). Renew it before then.
 - Hosted Supabase project: Ayush creates a free one at the start of Phase 1 (Claude will give exact clicks).

@@ -1022,6 +1022,10 @@ export type Database = {
     };
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
+      assert_report_access: {
+        Args: { p_from: string; p_org: string; p_to: string };
+        Returns: undefined;
+      };
       assign_deal: { Args: { p_deal_id: string; p_owner: string }; Returns: undefined };
       assign_leads: { Args: { p_lead_ids: string[]; p_owner?: string }; Returns: number };
       can_assign_to: { Args: { p_org: string; p_owner: string }; Returns: boolean };
@@ -1071,6 +1075,7 @@ export type Database = {
         };
         Returns: string;
       };
+      dashboard_summary: { Args: { p_from: string; p_org: string; p_to: string }; Returns: Json };
       get_invitation: {
         Args: { p_token: string };
         Returns: {
@@ -1130,9 +1135,82 @@ export type Database = {
         };
         Returns: undefined;
       };
+      org_day_bounds: {
+        Args: { p_org: string };
+        Returns: {
+          month_end: string;
+          month_start: string;
+          today_end: string;
+          today_start: string;
+        }[];
+      };
       org_is_writable: { Args: { p_org: string }; Returns: boolean };
       plan_visit: { Args: { p_org: string; p_visit: Json }; Returns: string };
       reopen_activity: { Args: { p_id: string }; Returns: undefined };
+      report_activities_by_owner: {
+        Args: { p_from: string; p_org: string; p_owner?: string; p_to: string };
+        Returns: {
+          calls: number;
+          completed: number;
+          demos: number;
+          emails: number;
+          meetings: number;
+          overdue: number;
+          owner_id: string;
+          owner_name: string;
+          pending: number;
+          tasks: number;
+          whatsapp: number;
+        }[];
+      };
+      report_deals_by_owner: {
+        Args: { p_from: string; p_org: string; p_owner?: string; p_to: string };
+        Returns: {
+          lost_count: number;
+          lost_value: number;
+          owner_id: string;
+          owner_name: string;
+          win_rate_pct: number;
+          won_count: number;
+          won_value: number;
+        }[];
+      };
+      report_leads_by_source: {
+        Args: { p_from: string; p_org: string; p_owner?: string; p_to: string };
+        Returns: {
+          contacted: number;
+          conversion_pct: number;
+          converted: number;
+          new_leads: number;
+          not_interested: number;
+          prospects: number;
+          qualified: number;
+          source_id: string;
+          source_name: string;
+          total: number;
+        }[];
+      };
+      report_lost_reasons: {
+        Args: { p_from: string; p_org: string; p_owner?: string; p_to: string };
+        Returns: {
+          lost_count: number;
+          lost_value: number;
+          reason_id: string;
+          reason_name: string;
+        }[];
+      };
+      report_visits_by_owner: {
+        Args: { p_from: string; p_org: string; p_owner?: string; p_to: string };
+        Returns: {
+          done: number;
+          expenses: number;
+          missed: number;
+          owner_id: string;
+          owner_name: string;
+          planned: number;
+          upcoming: number;
+        }[];
+      };
       resolve_new_owner: { Args: { p_org: string; p_owner: string }; Returns: string };
       revoke_invitation: { Args: { p_invitation_id: string }; Returns: undefined };
       seed_default_masters: { Args: { p_org: string }; Returns: undefined };
