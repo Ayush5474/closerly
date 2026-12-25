@@ -20,7 +20,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: { default: brand.name, template: `%s · ${brand.name}` },
   description: brand.description,
-  icons: { icon: `${env.basePath}${brand.logo}` },
+  icons: {
+    icon: `${env.basePath}${brand.logo}`,
+    apple: `${env.basePath}/icons/apple-touch-icon.png`,
+  },
+  appleWebApp: { capable: true, title: brand.name, statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

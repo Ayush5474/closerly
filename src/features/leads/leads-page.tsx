@@ -94,7 +94,12 @@ function LeadsList({ tab }: { tab: LeadFilters["tab"] }) {
         <h1 className="text-2xl font-semibold tracking-tight">Leads</h1>
         <div className="flex gap-2">
           {role !== "executive" && (
-            <Button variant="outline" onClick={() => setImporting(true)} disabled={!canWrite}>
+            <Button
+              variant="outline"
+              aria-label="Import CSV"
+              onClick={() => setImporting(true)}
+              disabled={!canWrite}
+            >
               <Upload className="size-4" /> <span className="hidden sm:inline">Import CSV</span>
             </Button>
           )}
@@ -135,6 +140,8 @@ function LeadsList({ tab }: { tab: LeadFilters["tab"] }) {
         <Button
           variant={showFilters || activeFilterCount ? "secondary" : "outline"}
           onClick={() => setShowFilters((v) => !v)}
+          aria-label={activeFilterCount ? `Filters (${activeFilterCount} on)` : "Filters"}
+          aria-expanded={showFilters}
         >
           <Filter className="size-4" />
           <span className="hidden sm:inline">Filters</span>

@@ -17,6 +17,7 @@ import { useAuth } from "@/features/auth/auth-provider";
 import { nameMap, useMaster } from "@/features/masters/queries";
 import { useMyVisitsToday } from "@/features/visits/queries";
 import { VisitCard } from "@/features/visits/visit-card";
+import { InstallHint } from "@/features/pwa/install-hint";
 import { useCurrentOrg } from "@/features/workspace/workspace-provider";
 import { errorMessage } from "@/lib/errors";
 import { formatInTimeZone } from "date-fns-tz";
@@ -74,6 +75,8 @@ export function MyDay() {
           </Button>
         </div>
       </div>
+
+      <InstallHint />
 
       <Card>
         <CardContent className="space-y-2">
@@ -140,7 +143,10 @@ export function MyDay() {
           ) : visits.data.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               No visits today.{" "}
-              <Link href="/app/visits?tab=upcoming" className="text-primary hover:underline">
+              <Link
+                href="/app/visits?tab=upcoming"
+                className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+              >
                 See upcoming visits
               </Link>
             </p>

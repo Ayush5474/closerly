@@ -73,7 +73,10 @@ export function LeadProfile() {
     [
       "Phone",
       l.phone && (
-        <a href={`tel:${l.phone.replace(/\s/g, "")}`} className="text-primary hover:underline">
+        <a
+          href={`tel:${l.phone.replace(/\s/g, "")}`}
+          className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+        >
           {l.phone}
         </a>
       ),
@@ -81,7 +84,10 @@ export function LeadProfile() {
     [
       "Email",
       l.email && (
-        <a href={`mailto:${l.email}`} className="text-primary hover:underline">
+        <a
+          href={`mailto:${l.email}`}
+          className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+        >
           {l.email}
         </a>
       ),

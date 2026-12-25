@@ -220,7 +220,7 @@ function Column({
             {deals.length}
           </span>
         </div>
-        <p className="text-xs text-muted-foreground" data-testid="stage-total">
+        <p className="text-xs text-foreground/75" data-testid="stage-total">
           {formatMoney(total, currency)}
         </p>
       </header>

@@ -14,8 +14,10 @@ import { forgotSchema } from "@/features/auth/schemas";
 import { errorMessage } from "@/lib/errors";
 import { absoluteUrl } from "@/lib/paths";
 import { getSupabase } from "@/lib/supabase/client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 export function ForgotPasswordForm() {
+  const hydrated = useHydrated();
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const form = useForm<z.input<typeof forgotSchema>, unknown, z.output<typeof forgotSchema>>({
@@ -64,7 +66,11 @@ export function ForgotPasswordForm() {
             {serverError}
           </p>
         )}
-        <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+        <Button
+          type="submit"
+          className="w-full"
+          disabled={!hydrated || form.formState.isSubmitting}
+        >
           Send reset link
         </Button>
       </form>

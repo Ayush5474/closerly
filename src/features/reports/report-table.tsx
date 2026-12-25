@@ -52,7 +52,8 @@ export function ReportTable<R extends Record<string, unknown>>({
   );
   const numeric = (c: Column<R>) => c.kind && c.kind !== "text";
   return (
-    <div className="overflow-x-auto">
+    // Focusable so keyboard users can scroll wide tables sideways on small screens.
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={caption}>
       <table className="w-full min-w-[640px] text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
