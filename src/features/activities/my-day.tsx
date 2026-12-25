@@ -17,6 +17,7 @@ import { useAuth } from "@/features/auth/auth-provider";
 import { nameMap, useMaster } from "@/features/masters/queries";
 import { useMyVisitsToday } from "@/features/visits/queries";
 import { VisitCard } from "@/features/visits/visit-card";
+import { InstallHint } from "@/features/pwa/install-hint";
 import { useCurrentOrg } from "@/features/workspace/workspace-provider";
 import { errorMessage } from "@/lib/errors";
 import { formatInTimeZone } from "date-fns-tz";
@@ -74,6 +75,8 @@ export function MyDay() {
           </Button>
         </div>
       </div>
+
+      <InstallHint />
 
       <Card>
         <CardContent className="space-y-2">

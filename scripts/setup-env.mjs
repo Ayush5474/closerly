@@ -17,7 +17,9 @@ try {
   });
   status = JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1));
 } catch {
-  console.error("Could not read Supabase status. Is Docker Desktop open and did you run `npm run db:start`?");
+  console.error(
+    "Could not read Supabase status. Is Docker Desktop open and did you run `npm run db:start`?",
+  );
   process.exit(1);
 }
 
