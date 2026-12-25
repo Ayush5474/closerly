@@ -1,6 +1,6 @@
 # Closerly — Progress Tracker
 
-Last updated: 2026-12-22 (Phase 6 merged, Phase 7 planned)
+Last updated: 2026-12-25 (Phase 7 in review)
 
 ## Phase tracker
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-22 (Phase 6 merged, Phase 7 planned)
 | 4 | Activities, My Day, notifications | Approved & merged | [PR #5](https://github.com/Ayush5474/closerly/pull/5) | Approved by Ayush on 2026-12-20 after testing on GitHub Pages |
 | 5 | Field visits | Approved & merged | [PR #7](https://github.com/Ayush5474/closerly/pull/7) | Approved by Ayush on 2026-12-21 after testing on GitHub Pages |
 | 6 | Dashboard & reports | Approved & merged | [PR #8](https://github.com/Ayush5474/closerly/pull/8) | Approved by Ayush on 2026-12-22 after testing on GitHub Pages |
-| 7 | PWA, polish, GitHub Pages | Planned | — | Waiting for Ayush's "go" |
+| 7 | PWA, polish, GitHub Pages | In review (PR open) | `phase-7-pwa-polish` | Live on GitHub Pages for testing |
 
 Status values: Not started · Planned · In progress · In review (PR open) · Approved & merged
 
@@ -66,6 +66,9 @@ Status values: Not started · Planned · In progress · In review (PR open) · A
 | 2026-12-21 | Dashboard and reports are Postgres functions that run as the caller, so row level security decides what is counted | Same rules as the rest of the app, nothing new to secure |
 | 2026-12-21 | A manager's monthly target counts their team's wins; the team total adds executives' targets so nothing is counted twice | Avoids a double count when both manager and executives have targets |
 | 2026-12-21 | Charts are simple CSS bars, no chart library | Keeps the app fast on phones |
+| 2026-12-25 | Service worker: pages always from the network (offline screen when there is none); only built files and icons are cached; Supabase data is never cached | Simple and safe: nobody sees stale or someone else's data |
+| 2026-12-25 | New version shows a "Refresh" bar; the page never reloads on its own | Never lose what someone is typing |
+| 2026-12-25 | Login/sign-up buttons stay disabled until the page's scripts load, and the forms no longer wait for the address bar values | Stops a too-early tap putting the password in the address; removes a layout jump (Lighthouse login: 95/100/100/100) |
 | 2026-12-14 | Static export only (no API routes, server actions or middleware); business rules in Postgres (RLS, RPC, triggers) | App must run on GitHub Pages |
 
 ## Known issues

@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
@@ -16,17 +16,25 @@ import { loginSchema } from "@/features/auth/schemas";
 import { errorMessage } from "@/lib/errors";
 import { safeNext } from "@/lib/paths";
 import { getSupabase } from "@/lib/supabase/client";
+import { useHydrated } from "@/lib/use-hydrated";
+import { useUrlParams } from "@/lib/use-url-params";
 
 export function LoginForm() {
+  const hydrated = useHydrated();
   const router = useRouter();
-  const params = useSearchParams();
+  const params = useUrlParams();
   const next = safeNext(params.get("next"));
   const { user, loading } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
   const form = useForm<z.input<typeof loginSchema>, unknown, z.output<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: params.get("email") ?? "", password: "" },
+    defaultValues: { email: "", password: "" },
   });
+  // The address can carry the email (e.g. from an invite): fill it in once the page has loaded.
+  const emailParam = params.get("email");
+  useEffect(() => {
+    if (emailParam && !form.getValues("email")) form.setValue("email", emailParam);
+  }, [emailParam, form]);
 
   // Already logged in? Go straight on.
   useEffect(() => {
@@ -76,7 +84,7 @@ export function LoginForm() {
             {serverError}
           </p>
         )}
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
+        <Button type="submit" className="w-full" disabled={!hydrated || isSubmitting}>
           {isSubmitting ? "Logging in…" : "Log in"}
         </Button>
         <p className="text-center text-sm">

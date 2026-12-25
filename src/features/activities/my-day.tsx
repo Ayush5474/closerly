@@ -143,7 +143,10 @@ export function MyDay() {
           ) : visits.data.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               No visits today.{" "}
-              <Link href="/app/visits?tab=upcoming" className="text-primary hover:underline">
+              <Link
+                href="/app/visits?tab=upcoming"
+                className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+              >
                 See upcoming visits
               </Link>
             </p>

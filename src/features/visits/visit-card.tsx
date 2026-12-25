@@ -128,7 +128,7 @@ export function VisitCard({
               href={mapLink(v.check_in_lat, v.check_in_lng)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-primary hover:underline"
+              className="inline-flex items-center gap-1 text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
             >
               <MapPin className="size-3" /> Check-in location on map
               {v.check_in_accuracy_m != null && ` (within ${Math.round(v.check_in_accuracy_m)} m)`}

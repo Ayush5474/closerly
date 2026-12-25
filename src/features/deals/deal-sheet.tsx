@@ -131,7 +131,7 @@ function DealDetails({
           <div className="space-y-1">
             <Link
               href={`/app/lead?id=${deal.lead_id}`}
-              className="inline-flex items-center gap-1 text-primary hover:underline"
+              className="inline-flex items-center gap-1 text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
             >
               {deal.lead
                 ? `${deal.lead.name}${deal.lead.company ? ` · ${deal.lead.company}` : ""}`

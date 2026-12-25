@@ -83,7 +83,10 @@ export function ActivityItem({
         <p className="text-xs text-muted-foreground">
           {showLead && a.lead && a.lead_id && (
             <>
-              <Link href={`/app/lead?id=${a.lead_id}`} className="text-primary hover:underline">
+              <Link
+                href={`/app/lead?id=${a.lead_id}`}
+                className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+              >
                 {a.lead.name}
               </Link>
               {" · "}

@@ -311,7 +311,12 @@ function TeamCard({
           Team activity <span className="text-sm font-normal text-muted-foreground">· {label}</span>
         </CardTitle>
       </CardHeader>
-      <CardContent className="overflow-x-auto">
+      <CardContent
+        className="overflow-x-auto"
+        tabIndex={0}
+        role="region"
+        aria-label="Team activity table"
+      >
         <table className="w-full min-w-[560px] text-sm">
           <thead>
             <tr className="border-b text-left text-muted-foreground">

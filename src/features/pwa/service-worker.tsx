@@ -3,6 +3,10 @@
 import { RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 
+// Set when the person taps Refresh. The page reloads only then: on a first visit the
+// new service worker also takes control, and that must not reload the page mid-typing.
+let refreshRequested = false;
+
 import { Button } from "@/components/ui/button";
 import { env } from "@/lib/env";
 
@@ -29,7 +33,7 @@ export function ServiceWorker() {
       });
     };
     const onControllerChange = () => {
-      if (reloading) return;
+      if (!refreshRequested || reloading) return;
       reloading = true;
       window.location.reload();
     };
@@ -64,7 +68,13 @@ export function ServiceWorker() {
       className="fixed inset-x-3 bottom-20 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-lg border bg-background p-3 shadow-lg md:bottom-4"
     >
       <span className="text-sm">A new version of Closerly is available.</span>
-      <Button size="sm" onClick={() => waiting.postMessage("SKIP_WAITING")}>
+      <Button
+        size="sm"
+        onClick={() => {
+          refreshRequested = true;
+          waiting.postMessage("SKIP_WAITING");
+        }}
+      >
         <RefreshCw className="size-4" /> Refresh
       </Button>
     </div>

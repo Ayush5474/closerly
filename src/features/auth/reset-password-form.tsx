@@ -17,9 +17,11 @@ import { useAuth } from "@/features/auth/auth-provider";
 import { resetSchema } from "@/features/auth/schemas";
 import { errorMessage } from "@/lib/errors";
 import { getSupabase } from "@/lib/supabase/client";
+import { useHydrated } from "@/lib/use-hydrated";
 
 /** Opened from the reset email. The link logs the user in; here they choose a new password. */
 export function ResetPasswordForm() {
+  const hydrated = useHydrated();
   const router = useRouter();
   const { user, loading } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -77,7 +79,7 @@ export function ResetPasswordForm() {
             {serverError}
           </p>
         )}
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
+        <Button type="submit" className="w-full" disabled={!hydrated || isSubmitting}>
           Save new password
         </Button>
       </form>

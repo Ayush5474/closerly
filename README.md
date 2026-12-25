@@ -36,6 +36,28 @@ Demo Traders has 40 demo leads spread across the 3 executives. These are fake ac
 1. Repo **Settings** → **Pages** → **Source**: **GitHub Actions**.
 2. Repo **Settings** → **Environments** → **github-pages** → under **Deployment branches and tags**, click **Add deployment branch or tag rule**, type `phase-*`, and click **Add rule**. This lets phase branches publish for testing before they are merged.
 
+## Install it on a phone
+
+Closerly can be installed like an app (it's a PWA):
+- **Android (Chrome):** open the live site, log in, and tap **Install app** on My Day (or Chrome menu ⋮ → **Install app**).
+- **iPhone (Safari):** tap **Share** → **Add to Home Screen**.
+
+It then opens full screen from the home screen. Without internet it shows a "You're offline" screen instead of a browser error. After a new version is published, a **New version available → Refresh** bar appears.
+
+## Looking after it (handover)
+
+| What | Where | When |
+|---|---|---|
+| **Supabase access token** used by GitHub Actions to update the database | Supabase → Account → Access Tokens: create a new token, then GitHub repo → Settings → Secrets and variables → Actions → **Secrets** → `SUPABASE_ACCESS_TOKEN` → Update | Expires around **14 March 2027**. Renew before then, or deploys stop at "Apply database changes online". |
+| Database password | Secret `SUPABASE_DB_PASSWORD` | Only if you reset it in Supabase |
+| Supabase address and public key | GitHub → Settings → Secrets and variables → Actions → **Variables** (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_PROJECT_REF`) | Only if you move to another Supabase project |
+| Name, colours, logo | `src/config/brand.ts` and `public/logo.svg` (phone icons in `public/icons/`) | Any time |
+| Demo accounts | `supabase/seed.sql`. Every deploy resets their roles | Remove before real customers use the same Supabase project |
+
+**Known limit:** some Indian networks (often Jio/Airtel mobile data) block `supabase.co`, so the app can't log in there. A free Cloudflare Worker can route around it; the code is in `cloudflare/supabase-proxy.js` on the `supabase-proxy` branch (not switched on).
+
+**Free plan note:** a free Supabase project pauses after about a week without use. Open the Supabase dashboard and click **Restore** if the site says it can't reach the server after a quiet period.
+
 ---
 
 ## Optional: run it on your own computer (Windows)
@@ -191,11 +213,13 @@ src/
   config/
     brand.ts           Name, colours, logo. Rename the product here only.
     navigation.ts      Menu items
-  features/<module>/   Module code (added phase by phase)
+  features/<module>/   Module code: auth, leads, deals, activities, visits, reports, pwa, ...
   lib/
     env.ts             Reads public settings from .env.local
     supabase/client.ts The single Supabase client (anon key only)
   types/database.ts    Generated database types (npm run db:types)
+scripts/
+  sw-template.js       Service worker (offline screen, update check). Written to out/sw.js on build
 supabase/
   config.jsonc         Local Supabase settings
   migrations/          Database changes, one SQL file each (from Phase 1)
